@@ -1,0 +1,73 @@
+/* makers.css - maker accents (cc.dex). Linked by dsc-load.js under every skin.
+ * html[data-maker] beats a rom's own :root; [data-scheme=light] picks the light variant.
+ * cc and makers without a rule keep the skin's blue; only the wash is set for them. */
+html[data-maker] {
+  --dex-accent-wash: #161c30;
+}
+html[data-maker][data-scheme="light"] {
+  --dex-accent-wash: #e6ebf8;
+}
+html[data-maker="bb"] {
+  --dex-accent: #e24b4b;
+  --dex-accent-hi: #f07a6a;
+  --dex-accent-lo: #b83232;
+  --dex-accent-a07: rgba(226, 75, 75, 0.07);
+  --dex-accent-a16: rgba(226, 75, 75, 0.16);
+  --dex-accent-a28: rgba(226, 75, 75, 0.28);
+  --dex-accent-a45: rgba(226, 75, 75, 0.45);
+  --dex-accent-a55: rgba(226, 75, 75, 0.55);
+  --dex-cap-rule: rgba(200, 120, 120, 0.35);
+  --dex-strip-rule: rgba(200, 120, 120, 0.35);
+  --dex-scroll-rule: rgba(200, 120, 120, 0.18);
+  --dex-hover: rgba(226, 75, 75, 0.18);
+  --dex-scroll-thumb: #6a3038;
+  --dex-accent-wash: #2a1416;
+}
+html[data-maker="bb"][data-scheme="light"] {
+  --dex-accent: #b8302c;
+  --dex-accent-hi: #d04a3a;
+  --dex-accent-lo: #8e2220;
+  --dex-accent-a07: rgba(184, 48, 44, 0.07);
+  --dex-accent-a16: rgba(184, 48, 44, 0.16);
+  --dex-accent-a28: rgba(184, 48, 44, 0.28);
+  --dex-accent-a45: rgba(184, 48, 44, 0.45);
+  --dex-accent-a55: rgba(184, 48, 44, 0.55);
+  --dex-cap-rule: rgba(150, 60, 60, 0.3);
+  --dex-strip-rule: rgba(150, 60, 60, 0.3);
+  --dex-scroll-rule: rgba(150, 60, 60, 0.18);
+  --dex-hover: rgba(184, 48, 44, 0.12);
+  --dex-scroll-thumb: #d9a6a3;
+  --dex-accent-wash: #f6e3df;
+}
+html[data-maker="mira"] {
+  --dex-accent: #a070ff;
+  --dex-accent-hi: #c09aff;
+  --dex-accent-lo: #7a50d8;
+  --dex-accent-a07: rgba(160, 112, 255, 0.07);
+  --dex-accent-a16: rgba(160, 112, 255, 0.16);
+  --dex-accent-a28: rgba(160, 112, 255, 0.28);
+  --dex-accent-a45: rgba(160, 112, 255, 0.45);
+  --dex-accent-a55: rgba(160, 112, 255, 0.55);
+  --dex-cap-rule: rgba(160, 120, 220, 0.35);
+  --dex-strip-rule: rgba(160, 120, 220, 0.35);
+  --dex-scroll-rule: rgba(160, 120, 220, 0.18);
+  --dex-hover: rgba(160, 112, 255, 0.18);
+  --dex-scroll-thumb: #4a3470;
+  --dex-accent-wash: #1e1630;
+}
+html[data-maker="mira"][data-scheme="light"] {
+  --dex-accent: #6a3cc0;
+  --dex-accent-hi: #8450d8;
+  --dex-accent-lo: #50289a;
+  --dex-accent-a07: rgba(106, 60, 192, 0.07);
+  --dex-accent-a16: rgba(106, 60, 192, 0.16);
+  --dex-accent-a28: rgba(106, 60, 192, 0.28);
+  --dex-accent-a45: rgba(106, 60, 192, 0.45);
+  --dex-accent-a55: rgba(106, 60, 192, 0.55);
+  --dex-cap-rule: rgba(100, 70, 160, 0.3);
+  --dex-strip-rule: rgba(100, 70, 160, 0.3);
+  --dex-scroll-rule: rgba(100, 70, 160, 0.18);
+  --dex-hover: rgba(106, 60, 192, 0.12);
+  --dex-scroll-thumb: #c4b2e2;
+  --dex-accent-wash: #ece4f8;
+}

@@ -1,0 +1,14 @@
+chip: bb.gtd.chip.v2
+id: '11112222'
+title: 'NUDGE: The Reminder System'
+outcome: Reminders land gently.
+capture: |-
+  I want this.
+finished: false
+created: '2023-11-14T17:13:20-05:00'
+updated: '2023-11-14T17:13:20-05:00'
+steps:
+- id: '33334444'
+  text: Consider reminders.
+  done: false
+  next: false

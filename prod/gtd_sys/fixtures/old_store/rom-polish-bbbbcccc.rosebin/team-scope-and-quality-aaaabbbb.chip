@@ -1,0 +1,19 @@
+chip: bb.gtd.chip.v2
+id: 'aaaabbbb'
+title: 'TEAM: SCOPE AND QUALITY'
+outcome: The bar is clear.
+capture: |-
+  First-person thinking.
+  A second line.
+finished: false
+created: '2023-11-14T17:13:20-05:00'
+updated: '2023-11-14T17:13:20-05:00'
+steps:
+- id: 'ccccdddd'
+  text: Consider the quality bar.
+  done: false
+  next: true
+- id: 'eeeeffff'
+  text: Research the scope.
+  done: false
+  next: false

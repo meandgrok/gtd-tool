@@ -1,0 +1,20 @@
+/* DEX_DARK / smh.kd1 */
+/* smh.kd1 — Investigate Studio chrome follows the active system skin.
+ * The play stage / office art stay as they are; only the SMH bar and picker card
+ * pick up --dex-* so a skin can dress the chrome without touching her deck.
+ */
+html[data-theme]:not([data-theme="native"]) .kd-bar {
+  background: var(--dex-cap-bg);
+  color: var(--dex-cap-ink);
+  border-color: var(--dex-cap-rule);
+  font-family: var(--dex-font);
+}
+html[data-theme]:not([data-theme="native"]) #fit {
+  background: var(--dex-well);
+}
+html[data-theme]:not([data-theme="native"]) .picker-card,
+html[data-theme]:not([data-theme="native"]) .title-card {
+  background: var(--dex-panel);
+  color: var(--dex-ink);
+  border-color: var(--dex-ghost-rule);
+}

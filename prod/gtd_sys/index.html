@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="DEX_DARK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GTD</title>
+  <link rel="stylesheet" href="app.css?v=20261210-tododone" />
+  <script src="/skins/dsc-load.js" data-rom="bb.gtd" data-pick></script>
+</head>
+<body>
+  <header class="dex-shell" data-deck-chrome data-deck-drag data-deck-drag-root data-deck-controls="min,max,close">
+    <span class="dex-shell-spine" aria-hidden="true"></span>
+    <span class="chip gtd-chip dex-shell-chip" data-deck-menu title="Menu">GTD</span>
+    <span class="title dex-shell-mark" id="capTitle" data-shell-stamp="NEXT STEP">GTD</span>
+    <span class="spacer"></span>
+    <span class="dex-shell-tape" aria-hidden="true"></span>
+    <div data-deck-window-controls></div>
+  </header>
+  <div class="app" id="app"></div>
+  <p class="status" id="status"></p>
+
+  <dialog id="binDlg">
+    <form method="dialog" id="binForm">
+      <p class="dlg-title" id="binDlgTitle">New bin</p>
+      <label>Name <input id="binName" type="text" maxlength="48" autocomplete="off" required /></label>
+      <div class="swatches" id="binSwatches" role="radiogroup" aria-label="Bin color"></div>
+      <p class="dlg-note" id="binNote">A bin is its own GTD space.</p>
+      <div class="dlg-row">
+        <button type="button" class="ghost" id="binCancel">Cancel</button>
+        <button type="submit" id="binOk">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="cardDlg">
+    <form method="dialog" id="cardForm">
+      <p class="dlg-title">Capture</p>
+      <label>What's on your mind
+        <input id="cardTitle" type="text" maxlength="120" autocomplete="off" required />
+      </label>
+      <p class="dlg-note" id="cardNote">It lands in Going To Do. Extract the to-dos there, then mark the next step.</p>
+      <div class="dlg-row">
+        <button type="button" class="ghost" id="cardCancel">Cancel</button>
+        <button type="submit" id="cardOk">Capture</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=20261210-tododone"></script>
+</body>
+</html>

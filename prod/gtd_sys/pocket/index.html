@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTD">
+<meta name="theme-color" content="#0e1016">
+<meta name="color-scheme" content="dark">
+<title>GTD</title>
+<link rel="manifest" href="/pocket/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" type="image/svg+xml" href="/pocket/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/pocket/icon-192.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/pocket/apple-touch-icon.png?v=1">
+<link rel="stylesheet" href="/pocket/app.css?v=2">
+<script>
+/* GTD_POCKET 20261201. The desk skin loader only answers on the computer itself. On a phone the baked DEX DARK fallback in app.css holds. */
+(function () {
+  var h = location.hostname;
+  if (h !== "127.0.0.1" && h !== "localhost") return;
+  var s = document.createElement("script");
+  s.src = "/skins/dsc-load.js";
+  s.setAttribute("data-rom", "bb.gtd");
+  s.onerror = function () { s.remove(); };
+  document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="pk-sprite" aria-hidden="true">
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.6"/><path d="M3.5 9.5h17"/><path d="M7 13h6M7 15.8h9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7M12.5 8.8 15.7 12l-3.2 3.2"/></symbol>
+  <symbol id="i-late" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M12 3.5v-1"/></symbol>
+  <symbol id="i-day" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="14.6" r="1.6"/></symbol>
+  <symbol id="i-week" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h8M8 16.8h5"/></symbol>
+  <symbol id="i-follow" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-4.9L19 9"/><path d="M19 4.5V9h-4.5"/><path d="M19 12a7 7 0 0 1-12 4.9L5 15"/><path d="M5 19.5V15h4.5"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 9.2h16v9.3a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 18.5z"/><path d="M4 9.2 6.5 4.6h11L20 9.2"/><path d="M9 13.4h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<div class="pk" id="app">
+  <header class="pk-top">
+    <a class="pk-wordmark" href="#/" aria-label="GTD home">
+      <svg class="pk-mark" aria-hidden="true"><use href="#i-card"/></svg>
+      <span class="pk-brand"><span class="pk-brand-kicker">Pocket</span> <span class="pk-brand-name">GTD</span></span>
+    </a>
+    <span class="pk-sp"></span>
+    <button type="button" class="pk-ic" id="b-refresh" aria-label="Refresh"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
+  </header>
+  <div class="pk-grok" id="grok" role="status" aria-live="polite" hidden></div>
+  <p class="pk-who" id="who" hidden></p>
+  <main class="pk-main" id="main" tabindex="-1" aria-live="polite"></main>
+  <div class="pk-sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" hidden>
+    <div class="pk-sheet-in">
+      <div class="pk-sheet-top">
+        <h2 id="sheet-h" class="pk-sheet-h">Capture</h2>
+        <span class="pk-sp"></span>
+        <button type="button" class="pk-ic" id="sheet-close" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <form class="pk-sheet-body" id="cap-form" autocomplete="off">
+        <label class="pk-field"><span>Bin</span>
+          <select id="cap-bin" required></select>
+        </label>
+        <label class="pk-field"><span>Title</span>
+          <input id="cap-title" type="text" maxlength="120" autocapitalize="words" placeholder="FAMILY: Short title" required>
+        </label>
+        <label class="pk-field"><span>Your thinking</span>
+          <textarea id="cap-capture" rows="5" maxlength="8000" placeholder="What's on your mind, in your words"></textarea>
+        </label>
+        <button type="button" class="pk-more" id="cap-more" aria-expanded="false" aria-controls="cap-extra"><svg aria-hidden="true"><use href="#i-down"/></svg>Outcome and steps</button>
+        <div id="cap-extra" class="pk-extra" hidden>
+          <label class="pk-field"><span>Done looks like</span>
+            <input id="cap-outcome" type="text" maxlength="240" placeholder="One line">
+          </label>
+          <label class="pk-field"><span>Steps <small>one per line</small></span>
+            <textarea id="cap-steps" rows="4" placeholder="Consider…"></textarea>
+          </label>
+        </div>
+        <p class="pk-note">It lands in Going To Do. Mark the next step on the desk.</p>
+        <button type="submit" class="pk-go" id="cap-go"><svg aria-hidden="true"><use href="#i-plus"/></svg>Capture</button>
+      </form>
+    </div>
+  </div>
+  <div class="pk-toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-msg"></span></div>
+</div>
+<script src="/pocket/app.js?v=2"></script>
+</body>
+</html>

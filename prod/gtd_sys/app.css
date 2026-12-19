@@ -1,0 +1,1492 @@
+/* GTD · bb.gtd
+   Same desk wrapper as THE FILE CABINET. Red is the Big Box accent.
+   skinroles2 20261119: rules read --gt-* working tokens only. Own look = the values below
+   (:root:not([data-dsc-skin])); with a skin every --gt-* token is a shared --dex-role-* answer and the
+   title bar is dex-shell.css. A bin's own color still rides on --dex-accent (set on <html> by app.js),
+   which the roles read too. Lint: Maker_CC\ROM_DECK\skins\tools\skin_lint.py (target 0). */
+
+:root {
+  --gt-mark-inset: inset 3px 0 0 var(--gt-accent);
+  --dex-cap-h: 36px;
+  --dex-scroll-size: 8px;
+}
+:root:not([data-dsc-skin]) {
+  --dex-cap-bg: #0a0c12;
+  --dex-cap-ink: #d8dee8;
+  --dex-cap-rule: rgba(200, 120, 120, 0.35);
+  --dex-panel: #12151e;
+  --dex-panel-hi: #1c2030;
+  --dex-hover: rgba(226, 75, 75, 0.18);
+  --dex-paper: #12151e;
+  --dex-paper-deep: #1a1e2a;
+  --dex-ink: #e4e8f0;
+  --dex-mute: #8b93a7;
+  --dex-accent: #e24b4b;
+  --dex-accent-wash: #2a1416;
+  --dex-font: "Segoe UI", system-ui, sans-serif;
+  --dex-font-chip: "Courier New", monospace;
+  --dex-chip-ink: #0a0c12;
+  --dex-scroll-track: #0a0c12;
+  --dex-scroll-rule: rgba(200, 120, 120, 0.18);
+  --dex-scroll-thumb: #6a3038;
+  color-scheme: dark;
+}
+:root:not([data-dsc-skin]) {
+  /* working tokens (skinroles): rules use only these */
+  --gt-accent: var(--dex-accent);
+  --gt-accent-wash: var(--dex-accent-wash);
+  --gt-chip: #e24b4b;
+  --gt-default-bin: #e24b4b;
+  --gt-scrim: rgba(0, 0, 0, 0.45);
+  --gt-bad: #e07a7a;
+  --gt-btn-bevel: none;
+  --gt-btn-bg: var(--gt-panel-hi);
+  --gt-btn-hover: var(--gt-hover);
+  --gt-btn-ink: currentColor;
+  --gt-btn-radius: 4px;
+  --gt-btn-rule: var(--gt-cap-rule);
+  --gt-cap-bg: var(--dex-cap-bg);
+  --gt-cap-ink: var(--dex-cap-ink);
+  --gt-cap-rule: var(--dex-cap-rule);
+  --gt-chip-ink: var(--dex-chip-ink);
+  --gt-field-bg: var(--gt-paper);
+  --gt-field-bg-2: var(--gt-paper-deep);
+  --gt-field-ink: currentColor;
+  --gt-field-radius: 4px;
+  --gt-field-rule: var(--gt-cap-rule);
+  --gt-font: var(--dex-font);
+  --gt-font-chip: var(--dex-font-chip);
+  --gt-hover: var(--dex-hover);
+  --gt-ink: var(--dex-ink);
+  --gt-mute: var(--dex-mute);
+  --gt-panel: var(--dex-panel);
+  --gt-panel-hi: var(--dex-panel-hi);
+  --gt-paper: var(--dex-paper);
+  --gt-paper-deep: var(--dex-paper-deep);
+  --gt-r-4: 4px;
+  --gt-r-6: 6px;
+  --gt-r-8: 8px;
+}
+/* 2. Skin painted: every working token is a shared role answer */
+:root[data-dsc-skin] {
+  --gt-accent: var(--dex-role-select-mark);
+  --gt-bad: var(--dex-bad);
+  --gt-btn-bevel: var(--dex-role-btn-bevel);
+  --gt-btn-bg: var(--dex-role-btn);
+  --gt-btn-hover: var(--dex-role-btn-hover);
+  --gt-btn-ink: var(--dex-role-btn-ink);
+  --gt-btn-radius: var(--dex-role-btn-radius);
+  --gt-btn-rule: var(--dex-role-btn-edge);
+  --gt-cap-bg: var(--dex-role-bar);
+  --gt-cap-ink: var(--dex-role-bar-ink);
+  --gt-cap-rule: var(--dex-role-edge);
+  --gt-chip-ink: var(--dex-role-chip-ink);
+  --gt-field-bg: var(--dex-role-field);
+  --gt-field-bg-2: var(--dex-role-field);
+  --gt-field-ink: var(--dex-role-field-ink);
+  --gt-field-radius: var(--dex-role-field-radius);
+  --gt-field-rule: var(--dex-role-field-edge);
+  --gt-font: var(--dex-role-font);
+  --gt-font-chip: var(--dex-role-font-label);
+  --gt-hover: var(--dex-role-hover);
+  --gt-ink: var(--dex-role-ink);
+  --gt-mute: var(--dex-role-mute);
+  --gt-panel: var(--dex-role-panel);
+  --gt-panel-hi: var(--dex-role-card);
+  --gt-paper: var(--dex-role-app);
+  --gt-paper-deep: var(--dex-role-card);
+  --gt-r-4: var(--dex-role-radius-sm);
+  --gt-r-6: var(--dex-role-radius);
+  --gt-r-8: var(--dex-role-radius);
+  --gt-accent-wash: color-mix(in srgb, var(--gt-accent) 16%, var(--dex-role-panel));
+  --gt-chip: var(--dex-role-chip);
+  --gt-default-bin: var(--dex-role-select-mark);
+  --gt-scrim: var(--dex-role-scrim);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--gt-paper);
+  color: var(--gt-ink);
+  font: 14px/1.4 var(--gt-font);
+}
+
+:where(:root:not([data-dsc-skin])) header[data-deck-chrome] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--dex-cap-h);
+  flex: 0 0 var(--dex-cap-h);
+  padding: 0 8px;
+  background: var(--gt-cap-bg);
+  color: var(--gt-cap-ink);
+  border-bottom: 1px solid var(--gt-cap-rule);
+  cursor: grab;
+  user-select: none;
+}
+:where(:root:not([data-dsc-skin])) .chip {
+  cursor: pointer;
+  font-family: var(--gt-font-chip);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  background: var(--gt-chip);
+  color: var(--gt-chip-ink);
+  padding: 2px 6px;
+  border-radius: var(--gt-r-4);
+}
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.spacer { flex: 1; }
+:where(:root:not([data-dsc-skin])) header button {
+  background: var(--gt-btn-bg);
+  color: inherit;
+  border: 1px solid var(--gt-btn-rule);
+  border-radius: var(--gt-btn-radius);
+  padding: 2px 8px;
+  cursor: pointer;
+  font: inherit;
+  box-shadow: var(--gt-btn-bevel);
+}
+:where(:root:not([data-dsc-skin])) header button:hover { background: var(--gt-btn-hover); }
+/* skinroles: the shell's spine and tape are skin-only; the rom's own look has no such pieces */
+:root:not([data-dsc-skin]) .dex-shell-spine, :root:not([data-dsc-skin]) .dex-shell-tape { display: none; }
+
+.app { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--gt-cap-rule);
+}
+.lanes {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--gt-cap-rule);
+  border-radius: var(--gt-r-4);
+  overflow: hidden;
+}
+.lanes button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 10px;
+}
+.lanes button + button { border-left: 1px solid var(--gt-cap-rule); }
+.lanes button.on,
+.lanes button.on:hover {
+  background: var(--gt-accent);
+  color: var(--gt-chip-ink);
+}
+.lanes .n { margin-left: 4px; font-size: 11px; opacity: 0.75; }
+
+button, .btn {
+  background: var(--gt-btn-bg);
+  color: var(--gt-btn-ink);
+  border: 1px solid var(--gt-btn-rule);
+  border-radius: var(--gt-btn-radius);
+  padding: 4px 10px;
+  cursor: pointer;
+  font: inherit;
+  box-shadow: var(--gt-btn-bevel);
+}
+button:hover { background: var(--gt-btn-hover); }
+button:disabled { opacity: 0.35; cursor: default; }
+button:disabled:hover { background: var(--gt-btn-bg); }
+.ghost { background: transparent; }
+
+.home { padding: 12px; overflow: auto; }
+.legend { margin: 4px 0 12px; color: var(--gt-mute); }
+.empty, .hint { color: var(--gt-mute); margin: 16px 0; }
+.hint { margin: 8px; }
+
+.conn-row { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.conn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 8px;
+  background: var(--gt-paper-deep);
+}
+.conn .mark {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  background: var(--gt-panel);
+  border: 1px solid var(--gt-cap-rule);
+  border-top: 3px solid var(--gt-accent);
+  border-radius: var(--gt-r-4);
+}
+.conn .meta { flex: 1; min-width: 0; }
+.conn .name { display: block; }
+.conn .path {
+  display: block;
+  color: var(--gt-mute);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work { flex: 1; min-height: 0; display: flex; }
+.files {
+  width: 300px;
+  flex: 0 1 300px;
+  min-width: 180px;
+  overflow: auto;
+  border-right: 1px solid var(--gt-cap-rule);
+}
+.files .folder-name {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 7px 10px 6px;
+  color: var(--gt-accent);
+  background: var(--gt-accent-wash);
+  border-top: 2px solid var(--gt-accent);
+  border-bottom: 1px solid var(--gt-cap-rule);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 5px 8px;
+}
+.row:hover, .row.on { background: var(--gt-hover); }
+.row.on { box-shadow: var(--gt-mark-inset); }
+.row .body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+.row .body:hover { background: transparent; }
+.row .nm {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row .sub {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--gt-mute);
+  font-size: 12px;
+}
+.row .sub.need { color: var(--gt-accent); }
+.tick { margin-top: 4px; accent-color: var(--gt-accent); }
+
+.view { flex: 1; min-width: 0; min-height: 0; overflow: auto; }
+.card {
+  margin: 12px;
+  padding: 14px 16px 16px;
+  max-width: 640px;
+  background: var(--gt-paper-deep);
+  border-top: 3px solid var(--gt-accent);
+  border-radius: var(--gt-r-4);
+}
+.stamp {
+  margin: 0 0 10px;
+  color: var(--gt-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.field { display: block; margin: 0 0 10px; }
+.field > span, .block-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gt-mute);
+}
+.card input[type="text"],
+.card input[type="date"],
+.card select,
+.card textarea {
+  width: 100%;
+  background: var(--gt-field-bg);
+  color: var(--gt-field-ink);
+  border: 1px solid var(--gt-field-rule);
+  border-radius: var(--gt-field-radius);
+  padding: 6px;
+  font: inherit;
+}
+.card textarea { min-height: 72px; resize: vertical; }
+.next-line { margin: 0 0 8px; }
+.next-line.need { color: var(--gt-accent); }
+.step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  padding: 2px 0 2px 8px;
+}
+.step.is-next { border-left: 3px solid var(--gt-accent); padding-left: 8px; }
+.step.is-done .step-text { color: var(--gt-mute); text-decoration: line-through; }
+.step .step-text { flex: 1; min-width: 0; }
+.step .x { padding: 1px 6px; }
+.step .next.on,
+.step .next.on:hover {
+  background: var(--gt-accent);
+  color: var(--gt-chip-ink);
+  border-color: var(--gt-accent);
+}
+.add-step { display: flex; gap: 6px; margin-top: 8px; }
+.add-step input { flex: 1; min-width: 0; }
+.card-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+.status { margin: 0; min-height: 22px; padding: 2px 8px; color: var(--gt-mute); font-size: 12px; }
+.status.bad { color: var(--gt-bad); }
+
+dialog {
+  background: var(--gt-panel);
+  color: var(--gt-ink);
+  border: 1px solid var(--gt-cap-rule);
+  border-radius: var(--gt-r-8);
+  padding: 14px;
+  width: min(440px, 92vw);
+}
+dialog::backdrop { background: var(--gt-scrim); }
+dialog label { display: block; margin: 0 0 10px; font-size: 13px; }
+dialog input[type="text"] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px;
+  background: var(--gt-field-bg-2);
+  color: var(--gt-field-ink);
+  border: 1px solid var(--gt-field-rule);
+  border-radius: var(--gt-field-radius);
+  font: inherit;
+}
+.dlg-title { margin: 0 0 10px; font-weight: 600; }
+.dlg-note { min-height: 1.2em; margin: 0 0 8px; color: var(--gt-mute); font-size: 12px; }
+.dlg-row { display: flex; justify-content: flex-end; gap: 8px; }
+
+::-webkit-scrollbar { width: var(--dex-scroll-size); height: var(--dex-scroll-size); }
+::-webkit-scrollbar-track { background: var(--dex-scroll-track); }
+::-webkit-scrollbar-thumb { background: var(--dex-scroll-thumb); border-radius: var(--gt-r-4); }
+
+/* To Do rail: Going To Do + Get Things Done as collapsible sets */
+.files .rail-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--gt-panel);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.files .rail-head:hover { background: var(--gt-hover); }
+.files .rail-head .caret { width: 1em; color: var(--gt-mute); }
+.files .rail-head .n { margin-left: auto; color: var(--gt-mute); }
+.rail-set + .rail-set { border-top: 1px solid var(--gt-cap-rule); }
+.step .mv { padding: 1px 6px; }
+
+/* GTD chip stays red whatever the bin accent is */
+:where(:root:not([data-dsc-skin])) .gtd-chip { background: var(--gt-chip); }
+
+/* Bin color swatches */
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.swatch.none { background: var(--gt-default-bin); }
+.swatch.on { border-color: var(--gt-ink); }
+
+/* Bins quick-jump */
+.jump { position: relative; display: inline-flex; }
+.jump-menu {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  margin-top: 2px;
+  min-width: 180px;
+  padding: 4px;
+  background: var(--gt-panel-hi);
+  border: 1px solid var(--gt-cap-rule);
+  border-radius: var(--gt-r-4);
+  display: flex;
+  flex-direction: column;
+}
+.jump-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--gt-ink);
+  font: inherit;
+  text-align: left;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.jump-item:hover { background: var(--gt-hover); }
+.jump-item.on { box-shadow: var(--gt-mark-inset); }
+.jump-item .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gt-default-bin); flex: 0 0 10px; }
+.jump-rule { border: 0; border-top: 1px solid var(--gt-cap-rule); margin: 4px 0; width: 100%; }
+
+
+/* Read-first card face, built to read at a glance:
+ * title, then the NEXT block (loudest), outcome, meta chips, the rest of the to-dos.
+ * Colors come only from skin tokens so every skin (dark or light) dresses it. */
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+.card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.chip-status,
+.chip-context,
+.chip-need {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--gt-r-4);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.chip-status {
+  background: var(--gt-accent);
+  color: var(--gtd-on-accent, var(--gt-chip-ink));
+}
+.chip-context {
+  background: var(--gt-panel-hi);
+  color: var(--gt-ink);
+  border: 1px solid var(--gt-cap-rule);
+}
+.chip-need {
+  background: var(--gt-accent);
+  color: var(--gtd-on-accent, var(--gt-chip-ink));
+}
+.card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* The next step: its own highlighted block */
+.next-block {
+  margin: 0 0 18px;
+  padding: 14px 18px 16px;
+  background: color-mix(in srgb, var(--gt-accent) 14%, var(--gt-panel));
+  border: 1px solid color-mix(in srgb, var(--gt-accent) 55%, transparent);
+  border-left: 8px solid var(--gt-accent);
+  border-radius: var(--gt-r-6);
+}
+.next-label {
+  margin: 0 0 8px;
+  line-height: 1;
+}
+.next-block:not(.is-need) .next-label {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--gt-r-4);
+  background: var(--gt-accent);
+  color: var(--gtd-on-accent, var(--gt-chip-ink));
+  font-family: var(--gt-font-chip);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.next-text {
+  margin: 0;
+  color: var(--gt-ink);
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.next-block.is-need {
+  background: transparent;
+  border-style: dashed;
+  border-left-style: solid;
+}
+.next-block.is-need .chip-need { font-size: 12px; padding: 4px 10px; }
+.next-block.is-need .next-text {
+  font-size: 18px;
+  font-weight: 600;
+}
+.next-block.is-done {
+  background: var(--gt-panel-hi);
+  border-color: var(--gt-cap-rule);
+  border-left-color: var(--gt-mute);
+}
+.next-block.is-done .next-label {
+  background: var(--gt-mute);
+  color: var(--gt-chip-ink);
+}
+
+.read-block { margin: 0 0 16px; }
+.read-block .block-label { margin: 0 0 6px; }
+.read-outcome,
+.read-capture {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.read-outcome { font-size: 15px; line-height: 1.45; }
+.read-capture { white-space: pre-wrap; font-size: 13px; color: var(--gt-mute); }
+.is-read > .card-chips {
+  margin: 0 0 16px;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--gt-cap-rule);
+  border-bottom: 1px solid var(--gt-cap-rule);
+}
+.read-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.read-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 5px 0 5px 12px;
+  border-left: 2px solid var(--gt-cap-rule);
+  font-size: 14px;
+}
+.read-step.is-done {
+  color: var(--gt-mute);
+  border-left-color: transparent;
+}
+.read-step.is-done .read-step-text { text-decoration: line-through; }
+.read-step-text { min-width: 0; overflow-wrap: anywhere; }
+.read-gone > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.read-gone > summary::-webkit-details-marker { display: none; }
+.read-gone > summary::before { content: "\25B8\00A0"; }
+.read-gone[open] > summary::before { content: "\25BE\00A0"; }
+.read-gone[open] > summary { margin-bottom: 6px; }
+
+.card-edit-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.card.is-read .card-edit,
+.card-done,
+.card-cancel {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+  .work { flex-direction: column; }
+  .files {
+    width: 100%;
+    flex: 0 0 auto;
+    max-height: 36vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--gt-cap-rule);
+  }
+  .card { margin: 8px; }
+  .card-title { font-size: 20px; }
+  .card-edit,
+  .card-done,
+  .card-cancel,
+  .toolbar button,
+  .card-actions button,
+  .add-step button,
+  .step button,
+  .dlg-row button,
+  .home .conn-row > button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* GTD-H: the bin picture panel fills the stacked column (the 190px rule below 980px comes later, so outrank it) */
+  .work .bin-profile { width: 100%; flex: 0 0 auto; }
+  .row {
+    min-height: 44px;
+    align-items: center;
+  }
+  .tick {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    flex: 0 0 22px;
+  }
+  .row .tick {
+    /* keep a 44px hit area around the box */
+    padding: 11px;
+    box-sizing: content-box;
+    margin: -11px 0;
+  }
+}
+
+
+/* Follow the bot: toggle, pending-go chip, change flash */
+.follow-btn.on,
+.follow-btn.on:hover {
+  background: var(--gt-accent);
+  color: var(--gt-chip-ink);
+  border-color: var(--gt-accent);
+}
+.follow-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 10px;
+  background: var(--gt-panel-hi);
+  border-bottom: 1px solid var(--gt-cap-rule);
+  color: var(--gt-ink);
+  font-size: 13px;
+}
+.follow-msg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.follow-go {
+  flex: 0 0 auto;
+}
+@keyframes gtd-flash {
+  0% { background-color: color-mix(in srgb, var(--gt-accent) 42%, transparent); }
+  100% { background-color: transparent; }
+}
+.flash {
+  animation: gtd-flash 1.2s ease-out;
+}
+
+@media (max-width: 640px) {
+  .follow-btn,
+  .follow-go {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+.chip-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--gt-r-4);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1.4;
+  background: var(--gt-panel-hi);
+  color: var(--gt-mute);
+  border: 1px solid var(--gt-cap-rule);
+}
+.card-provenance {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: var(--gt-mute);
+}
+.closed-head {
+  margin: 18px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gt-mute);
+}
+.conn-row.is-closed { opacity: 0.72; }
+.bin-closed-note {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--gt-mute);
+}
+
+.chip-priority {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--gt-r-4);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.chip-priority.is-high {
+  background: var(--gt-accent);
+  color: var(--gt-chip-ink);
+}
+.chip-priority.is-low {
+  background: var(--gt-panel-hi);
+  color: var(--gt-mute);
+  border: 1px solid var(--gt-cap-rule);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.row .pri-mark {
+  flex: 0 0 auto;
+  margin-right: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gt-accent);
+}
+.row .pri-mark.is-low {
+  font-weight: 500;
+  color: var(--gt-mute);
+}
+
+/* Glance card: meta chips one size up, smaller NEXT on narrow screens */
+.is-read .chip-priority,
+.is-read .chip-tag {
+  font-size: 11px;
+  padding: 3px 9px;
+}
+@media (max-width: 640px) {
+  .next-text { font-size: 21px; }
+  .next-block { padding: 12px 14px 14px; }
+}
+
+.date-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px 12px;
+  margin: 0 0 12px;
+}
+.date-fields .field { margin: 0; }
+.date-field-row { display: flex; align-items: center; gap: 6px; }
+.date-field-row input,
+.date-field-row select { flex: 1; min-width: 0; }
+.date-clear { padding: 4px 8px; font-size: 11px; }
+
+.chip-date,
+.date-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.chip-date {
+  padding: 1px 6px;
+  border-radius: var(--gt-r-4);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  background: var(--gt-panel-hi);
+  color: var(--gt-mute);
+  border: 1px solid var(--gt-cap-rule);
+}
+.chip-date.is-today {
+  background: var(--gt-accent);
+  color: var(--gt-chip-ink);
+  border-color: var(--gt-accent);
+}
+.chip-date.is-overdue {
+  color: var(--gt-bad);
+  border-color: color-mix(in srgb, var(--gt-bad) 55%, var(--gt-cap-rule));
+  background: color-mix(in srgb, var(--gt-bad) 16%, var(--gt-panel-hi));
+}
+.chip-date.is-week {
+  color: var(--gt-ink);
+  border-color: var(--gt-accent);
+}
+.chip-date.is-follow {
+  background: var(--gt-accent-wash);
+  color: var(--gt-ink);
+  border-color: var(--gt-cap-rule);
+  font-family: var(--gt-font-chip);
+  letter-spacing: 0.04em;
+}
+.chip-date.is-follow.is-due {
+  border-color: var(--gt-accent);
+}
+.chip-date.is-defer {
+  color: var(--gt-mute);
+  background: transparent;
+}
+.row .date-chips { margin-top: 2px; }
+.is-read .chip-date {
+  font-size: 11px;
+  padding: 3px 9px;
+}
+
+.dash-agenda {
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.dash-section { margin: 0 0 22px; }
+.dash-head-band {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  background: var(--gt-accent-wash);
+  border-left: 3px solid var(--gt-accent);
+  border-radius: 0 var(--gt-r-4) var(--gt-r-4) 0;
+}
+.dash-head {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gt-ink);
+}
+.dash-head-band.is-overdue {
+  background: color-mix(in srgb, var(--gt-bad) 16%, var(--gt-panel-hi));
+  border-left-color: var(--gt-bad);
+}
+.dash-head-band.is-overdue .dash-head { color: var(--gt-bad); }
+.dash-head-band.is-today {
+  background: var(--gt-accent-wash);
+  border-left-color: var(--gt-accent);
+}
+.dash-head-band.is-week,
+.dash-head-band.is-next {
+  background: var(--gt-panel-hi);
+  border-left-color: var(--gt-accent);
+}
+.dash-head-band.is-follow {
+  background: var(--gt-accent-wash);
+  border-left-color: var(--gt-cap-rule);
+}
+.dash-head-band.is-defer {
+  background: var(--gt-panel-hi);
+  border-left-color: var(--gt-cap-rule);
+}
+.dash-head-band.is-defer .dash-head { color: var(--gt-mute); }
+.dash-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.dash-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  background: var(--gt-panel);
+  color: var(--gt-mute);
+  border: 1px solid var(--gt-cap-rule);
+  white-space: nowrap;
+}
+.dash-pill.is-next,
+.dash-pill.is-today {
+  background: var(--gt-accent);
+  color: var(--gt-chip-ink);
+  border-color: var(--gt-accent);
+}
+.dash-pill.is-overdue {
+  color: var(--gt-bad);
+  border-color: color-mix(in srgb, var(--gt-bad) 55%, var(--gt-cap-rule));
+  background: color-mix(in srgb, var(--gt-bad) 16%, var(--gt-panel-hi));
+}
+.dash-pill.is-follow {
+  background: var(--gt-accent-wash);
+  color: var(--gt-ink);
+}
+.dash-pill.is-mute { opacity: 0.8; }
+.dash-list,
+.dash-bin-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0 2px 14px;
+}
+.dash-bin { margin: 0 0 8px; }
+.dash-bin-list { gap: 22px; }
+.dash-bin-head,
+.dash-bin .conn-row.dash-bin-head {
+  margin: 0 0 8px;
+  padding: 8px 8px 8px 10px;
+  background: var(--gt-panel-hi);
+  border: 1px solid var(--gt-cap-rule);
+  border-left: 4px solid var(--gt-accent);
+  border-radius: var(--gt-r-4);
+}
+.dash-bin .dash-bin-head .conn {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 4px 6px;
+}
+.dash-bin .dash-bin-head .conn .name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gt-ink);
+}
+.dash-bin .dash-bin-head .conn .mark {
+  width: 10px;
+  height: 28px;
+  flex: 0 0 10px;
+  border-top: 0;
+  border-left-width: 3px;
+  background: transparent;
+}
+.dash-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  margin: 0;
+  padding: 7px 8px 8px 10px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid var(--gt-cap-rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+.dash-item:hover { background: var(--gt-hover); }
+.dash-item.is-high {
+  box-shadow: none;
+  border-left: 3px solid var(--gt-accent);
+  padding-left: 7px;
+}
+.dash-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gt-ink);
+}
+.dash-next { color: var(--gt-mute); font-size: 12px; font-weight: 400; }
+.dash-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--gt-mute);
+  font-size: 11px;
+}
+.dash-bin-name { color: var(--gt-mute); font-size: 11px; }
+.dash-section .hint,
+.dash-bin-body .hint,
+.bin-overview .hint {
+  margin: 4px 0 4px 14px;
+  font-size: 12px;
+  color: var(--gt-mute);
+  opacity: 0.8;
+}
+.bin-overview { padding: 12px 16px 28px; max-width: 720px; }
+.bin-overview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin: 0 0 20px;
+  padding: 10px 12px;
+  background: var(--gt-accent-wash);
+  border-left: 4px solid var(--gt-accent);
+  border-radius: 0 var(--gt-r-6) var(--gt-r-6) 0;
+}
+.dash-title-lg {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.toolbar button.on,
+.toolbar button.on:hover {
+  background: var(--gt-accent);
+  color: var(--gt-chip-ink);
+  border-color: var(--gt-accent);
+}
+
+.dash-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  color: var(--gt-mute);
+  font-size: 12px;
+}
+.dash-sort span {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.dash-sort select {
+  background: var(--gt-field-bg);
+  color: var(--gt-field-ink);
+  border: 1px solid var(--gt-field-rule);
+  border-radius: var(--gt-field-radius);
+  padding: 4px 8px;
+  font: inherit;
+  color: var(--gt-ink);
+}
+.dash-handle,
+.dash-shift {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  cursor: grab;
+  touch-action: none;
+  color: var(--gt-mute);
+  line-height: 1;
+}
+.dash-shift { cursor: pointer; }
+.dash-handle:active { cursor: grabbing; }
+.dash-bin-list { display: flex; flex-direction: column; }
+.dash-bin.is-dragging { opacity: 0.45; }
+.dash-bin.drop-before {
+  box-shadow: 0 -3px 0 var(--gt-accent);
+}
+.dash-bin.drop-after {
+  box-shadow: 0 3px 0 var(--gt-accent);
+}
+
+/* ---- bin identity 20261208: each bin's color, picture and lane, everywhere ----
+   --bin / --bin-ink are set per element by app.js from the bin's color (store/bin-profiles.yaml,
+   falling back to bin.yaml). They work the same with or without a skin. */
+.bin-pic {
+  --pic: 40px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--pic);
+  width: var(--pic);
+  height: var(--pic);
+  overflow: hidden;
+  background: var(--bin, var(--gt-default-bin));
+  color: var(--bin-ink, var(--gt-chip-ink));
+  border: 1px solid color-mix(in srgb, var(--bin, var(--gt-default-bin)) 60%, var(--gt-ink));
+  border-radius: var(--gt-r-6);
+  font-family: var(--gt-font);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  user-select: none;
+}
+.bin-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bin-pic.is-sm { --pic: 44px; font-size: 17px; }
+.bin-pic.is-md { --pic: 56px; font-size: 22px; }
+.bin-pic.is-lg { --pic: 100%; aspect-ratio: 1 / 1; height: auto; width: 100%; max-width: 220px; font-size: 64px; border-radius: var(--gt-r-8); }
+.lane-tag {
+  display: inline-block;
+  padding: 2px 9px 3px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* the "Grok is in" banner (was the 13px follow bar) */
+.follow-chip.grok-banner {
+  gap: 16px;
+  padding: 10px 18px;
+  min-height: 78px;
+  background: var(--bin, var(--gt-panel-hi));
+  color: var(--bin-ink, var(--gt-ink));
+  border-bottom: 3px solid color-mix(in srgb, var(--bin, var(--gt-cap-rule)) 70%, #000000); /* skin-lint: data (shade of the bin color) */
+  font-size: 16px;
+}
+.grok-banner .follow-msg {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  white-space: nowrap;
+}
+.grok-banner-kicker { font-size: 22px; font-weight: 600; opacity: 0.85; }
+.grok-banner-bin {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+.grok-banner .bin-pic { border: 2px solid color-mix(in srgb, var(--bin-ink, var(--gt-ink)) 45%, transparent); }
+.grok-banner .lane-tag { font-size: 15px; padding: 3px 12px 4px; }
+.grok-banner .follow-go {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 8px 18px;
+}
+
+/* dashboard: each bin header is a band in its own color */
+.dash-bin .conn-row.dash-bin-head {
+  padding: 8px 10px 8px 12px;
+  background: color-mix(in srgb, var(--bin, var(--gt-default-bin)) 22%, var(--gt-panel-hi));
+  border-color: color-mix(in srgb, var(--bin, var(--gt-default-bin)) 45%, var(--gt-cap-rule));
+  border-left: 10px solid var(--bin, var(--gt-default-bin));
+}
+.dash-bin .dash-bin-head .conn { gap: 12px; }
+.dash-bin .dash-bin-head .conn .name-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 4px;
+}
+.dash-bin .dash-bin-head .conn .name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.dash-bin .dash-bin-head .lane-tag { color: var(--gt-ink); border-color: var(--bin, var(--gt-default-bin)); }
+.dash-bin .dash-bin-body { border-left: 3px solid color-mix(in srgb, var(--bin, var(--gt-default-bin)) 55%, transparent); margin-left: 4px; }
+
+/* inside a bin: the title band, then profile | cards | view */
+.bin-band {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 12px 18px;
+  background: var(--bin, var(--gt-default-bin));
+  color: var(--bin-ink, var(--gt-chip-ink));
+}
+.bin-band-name {
+  margin: 0;
+  min-width: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bin-band .lane-tag { font-size: 14px; }
+.bin-profile {
+  width: 250px;
+  flex: 0 0 250px;
+  overflow: auto;
+  padding: 16px 16px 24px;
+  border-right: 1px solid var(--gt-cap-rule);
+  background: var(--gt-panel);
+}
+.bin-profile-name {
+  margin: 14px 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.bin-profile-about { margin: 0 0 12px; color: var(--gt-mute); font-size: 13px; line-height: 1.45; }
+.bin-profile-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 12px 0 16px;
+  font-size: 13px;
+}
+.bin-profile-facts dt { color: var(--gt-mute); }
+.bin-profile-facts dd { margin: 0; min-width: 0; }
+.bin-lane-pick { width: 100%; padding: 4px 6px; font: inherit; }
+.bin-color-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--gt-font-chip); }
+.bin-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--bin, var(--gt-default-bin));
+  border: 1px solid var(--gt-cap-rule);
+}
+.bin-profile-label {
+  margin: 0 0 6px;
+  color: var(--gt-mute);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bin-profile-status { display: flex; flex-direction: column; gap: 4px; margin: 0 0 16px; }
+.bin-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  text-align: left;
+}
+.bin-stat.on { box-shadow: inset 4px 0 0 var(--bin, var(--gt-accent)); }
+.bin-stat-n { font-weight: 800; }
+.bin-profile-note { margin: 4px 0 0; color: var(--gt-mute); font-size: 12px; }
+.bin-profile-pic { display: flex; flex-wrap: wrap; gap: 6px; }
+.work.has-profile .files .folder-name,
+.work.has-profile .files .rail-head {
+  color: var(--gt-ink);
+  background: color-mix(in srgb, var(--bin, var(--gt-accent)) 20%, var(--gt-panel));
+  border-top-color: var(--bin, var(--gt-accent));
+}
+@media (max-width: 980px) {
+  .bin-profile { width: 190px; flex-basis: 190px; padding: 12px; }
+  .bin-pic.is-lg { font-size: 44px; }
+  .grok-banner-bin { font-size: 32px; }
+}
+
+/* bin identity 20261208 (her note 12:29 PM): no solid bin-color bands. Dark band, muted tint of the bin
+   color, thick bottom border in the bin color, text in the bin color. Picture squares stay solid. */
+.follow-chip.grok-banner,
+.bin-band,
+.dash-bin .conn-row.dash-bin-head {
+  background-color: var(--gt-panel);
+  background-image: linear-gradient(color-mix(in srgb, var(--bin, var(--gt-default-bin)) 14%, transparent), color-mix(in srgb, var(--bin, var(--gt-default-bin)) 14%, transparent));
+  color: var(--bin, var(--gt-ink));
+  border-bottom: 6px solid var(--bin, var(--gt-default-bin));
+}
+.grok-banner .bin-pic { border: 0; }
+.dash-bin .dash-bin-head .conn .name,
+.dash-bin .dash-bin-head .lane-tag { color: var(--bin, var(--gt-ink)); }
+
+/* bin header 20261210: the "Grok is in" chip beside the bin name. Dim while Follow is off, lit while it is on. */
+.bin-band .grok-chip {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 12px 4px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--bin, var(--gt-default-bin)) 35%, transparent);
+  color: color-mix(in srgb, var(--bin, var(--gt-ink)) 45%, transparent);
+  opacity: 0.7;
+}
+.bin-band .grok-chip.on {
+  background: var(--bin, var(--gt-default-bin));
+  border-color: var(--bin, var(--gt-default-bin));
+  color: var(--bin-ink, var(--gt-chip-ink));
+  opacity: 1;
+}
+
+/* bin header 20261210: scrollbars inside the bin view (left panel, card list, card view) take the bin's color
+   instead of the skin's red. --bin is set on .work.has-profile by app.js. */
+.work.has-profile ::-webkit-scrollbar-thumb { background: var(--bin, var(--dex-scroll-thumb)); }
+.work.has-profile::-webkit-scrollbar-thumb { background: var(--bin, var(--dex-scroll-thumb)); }
+@supports not selector(::-webkit-scrollbar) {
+  .work.has-profile, .work.has-profile * { scrollbar-color: var(--bin, auto) var(--dex-scroll-track, auto); }
+}
+
+/* bin caption 20261210: the one-line subtitle under the bin name in the bin header. It takes the header's
+   own text colour (the bin colour), so it reads wherever the bin name reads; empty it is faint. */
+.bin-band-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+.bin-caption {
+  max-width: 100%;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px dashed transparent;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+  opacity: 0.85;
+}
+.bin-caption:hover,
+.bin-caption:focus-visible { border-bottom-color: color-mix(in srgb, currentColor 45%, transparent); opacity: 1; }
+.bin-caption.is-empty { opacity: 0.45; font-style: italic; }
+.bin-caption-edit {
+  min-width: 280px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--gt-panel) 70%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  outline: none;
+}
+.bin-caption-edit::placeholder { color: currentColor; opacity: 0.45; font-style: italic; }
+
+/* quick to-do 20261210: click "No to-dos yet." or the faint "add a to-do..." line under the to-dos to write a
+   to-do in place, like the bin caption. */
+button.quick-todo,
+button.quick-todo:hover {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  text-align: left;
+  cursor: text;
+}
+button.quick-todo.is-none { color: var(--gt-mute); margin: 8px; padding: 0; }
+button.quick-todo.is-add {
+  margin: 0 0 16px;
+  padding: 2px 0 2px 12px;
+  color: var(--gt-mute);
+  font-size: 14px;
+  font-style: italic;
+  opacity: 0.7;
+}
+button.quick-todo:hover,
+button.quick-todo:focus-visible { text-decoration: underline dotted; opacity: 1; }
+.quick-todo-edit {
+  display: block;
+  width: min(420px, 100%);
+  margin: 8px 0 16px;
+  padding: 2px 4px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--gt-panel) 70%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.quick-todo-edit::placeholder { color: currentColor; opacity: 0.45; font-style: italic; }
+
+/* to-do next/order 20261210: on the card detail's to-do list, a small grip to drag a to-do into place, and a
+   Next button on each row. The next to-do is marked with the accent rule and a small "next" tag. */
+.read-steps.can-order .read-step { align-items: center; }
+.todo-grip {
+  flex: 0 0 auto;
+  color: var(--gt-mute);
+  opacity: 0.55;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.todo-grip:hover { opacity: 1; }
+.read-step.is-dragging { opacity: 0.45; }
+.read-step.drop-before { box-shadow: inset 0 2px 0 var(--gt-accent); }
+.read-step.drop-after { box-shadow: inset 0 -2px 0 var(--gt-accent); }
+.read-step.is-next { border-left-color: var(--gt-accent); }
+.read-step.is-next .read-step-text { font-weight: 600; }
+.todo-next-tag {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 7px 2px;
+  border-radius: 999px;
+  background: var(--gt-accent);
+  color: var(--gt-chip-ink);
+}
+button.todo-next {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.55;
+}
+.read-step:hover button.todo-next,
+button.todo-next:focus-visible { opacity: 1; }
+button.todo-next.on,
+button.todo-next.on:hover {
+  background: var(--gt-accent);
+  color: var(--gt-chip-ink);
+  border-color: var(--gt-accent);
+  opacity: 1;
+}
+
+/* star next 20261210: the Next button on the card detail's to-do list is a star: outline when the to-do is not
+   next, filled when it is. Same toggle as before. */
+button.todo-next,
+button.todo-next:hover {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 4px;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--gt-mute);
+}
+button.todo-next.on,
+button.todo-next.on:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--gt-accent);
+}
+
+/* to-do done 20261210: the tick at the start of each open to-do on the card detail, same checkbox as the Edit view. */
+.read-step .todo-tick { flex: 0 0 auto; margin: 0; accent-color: var(--gt-accent); cursor: pointer; }

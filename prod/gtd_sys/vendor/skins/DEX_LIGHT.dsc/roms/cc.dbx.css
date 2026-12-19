@@ -1,0 +1,5 @@
+/* DEX_LIGHT / cc.dbx - retired (skinroles 20261119).
+ * DATBOX now paints its columns, card, cabinet, slips, pins and stamps from the shared
+ * --dex-role-* answers (its app.css maps every --dbx-* token to them), so DEX_LIGHT says all it
+ * needs in its role answers (roms/_all.css). The old rules are in
+ * an earlier backup archive, ROM_DECK_pre_skinroles_*.zip. */

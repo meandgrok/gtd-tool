@@ -1,0 +1,14 @@
+{
+  "code": "cc.dex",
+  "name": "DEX_DARK",
+  "version": 1,
+  "scheme": "dark",
+  "builtin": true,
+  "preview": [
+    "#0a0c12",
+    "#12151e",
+    "#6a8cff",
+    "#a070ff",
+    "#e4e8f0"
+  ]
+}

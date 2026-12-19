@@ -1,0 +1,24 @@
+/* DEX_LIGHT / emme.soc */
+/* emme.soc — IOX Social mast/rail tokens follow the active system skin.
+ * EXTENSION: only when a skin is painted; native rail/copper stay otherwise.
+ */
+html[data-theme]:not([data-theme="native"]) {
+  --rail: var(--dex-well);
+  --rail-ink: var(--dex-ink);
+  --rail-dim: var(--dex-mute);
+  --copper: var(--dex-accent);
+  --mast-bg: var(--dex-cap-bg);
+  --mast-ink: var(--dex-cap-ink);
+  --mast-dim: var(--dex-mute);
+  --mast-line: var(--dex-cap-rule);
+  --mast-hover: var(--dex-cap-btn-hover);
+  --mast-accent: var(--dex-accent);
+  --mast-font: var(--dex-font);
+  --sans: var(--dex-font);
+  --bg: var(--dex-paper);
+  --ink: var(--dex-ink);
+  --mute: var(--dex-mute);
+  --card: var(--dex-panel);
+  --rule: var(--dex-ghost-rule);
+  --chip: var(--dex-accent);
+}

@@ -1,0 +1,14 @@
+{
+  "code": "cc.dxl",
+  "name": "DEX_LIGHT",
+  "version": 4,
+  "scheme": "light",
+  "builtin": true,
+  "preview": [
+    "#ebe6da",
+    "#faf7f0",
+    "#3a5ad0",
+    "#7040c8",
+    "#1e2129"
+  ]
+}

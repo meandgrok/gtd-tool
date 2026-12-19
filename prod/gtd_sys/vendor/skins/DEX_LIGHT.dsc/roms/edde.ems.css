@@ -1,0 +1,28 @@
+/* DEX_LIGHT / edde.ems */
+/* edde.ems — EMS-TECH-BENCH desk/paper tokens follow the active system skin.
+ * Wood grain and paper-kind tints stay; overall ink/desk/paper shift with the skin.
+ */
+html[data-theme]:not([data-theme="native"]) {
+  --ink: var(--dex-ink);
+  --ink-soft: var(--dex-mute-hi);
+  --mute: var(--dex-mute);
+  --ox: var(--dex-bad);
+  --brass: var(--dex-accent-hi);
+  --accent: var(--dex-accent);
+  --desk: var(--dex-well);
+  --desk-top: var(--dex-panel);
+  --desk-deep: var(--dex-well);
+  --paper: var(--dex-paper);
+  --paper-hi: var(--dex-panel-hi);
+  --paper-lo: var(--dex-paper-deep);
+  --slip: var(--dex-paper);
+  --btn-paper: var(--dex-panel-hi);
+  --line: var(--dex-ghost-rule);
+  --bg: var(--dex-well);
+  --ui: var(--dex-font);
+}
+html[data-theme]:not([data-theme="native"]) .chapter-bar {
+  background: var(--dex-strip);
+  color: var(--dex-strip-ink);
+  border-color: var(--dex-strip-rule);
+}

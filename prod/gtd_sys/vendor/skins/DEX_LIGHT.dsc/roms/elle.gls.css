@@ -1,0 +1,24 @@
+/* DEX_LIGHT / elle.gls */
+/* elle.gls — Glass Compost house colors follow the active system skin.
+ * Overrides --bg/--text/etc. even when a data-house palette is set.
+ */
+html[data-theme]:not([data-theme="native"]),
+html[data-theme]:not([data-theme="native"]) body.bench {
+  --bg: var(--dex-well);
+  --panel: var(--dex-panel);
+  --panel2: var(--dex-panel-mid);
+  --line: var(--dex-ghost-rule);
+  --text: var(--dex-ink);
+  --dim: var(--dex-mute);
+  --accent: var(--dex-accent);
+  --you: var(--dex-ink);
+  --asst: var(--dex-mute-hi);
+  --chrome: var(--dex-cap-bg);
+  --scroll: var(--dex-scroll-thumb);
+  --scroll-hi: var(--dex-scroll-thumb-hover);
+}
+html[data-theme]:not([data-theme="native"]) .b-chrome {
+  background: var(--dex-cap-bg);
+  color: var(--dex-cap-ink);
+  border-color: var(--dex-cap-rule);
+}

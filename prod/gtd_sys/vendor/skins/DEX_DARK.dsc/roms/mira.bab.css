@@ -1,0 +1,24 @@
+/* DEX_DARK / mira.bab */
+/* mira.bab — BUILD-A-BOOK notebook tokens follow the active system skin. */
+html[data-theme]:not([data-theme="native"]) {
+  --void: var(--dex-well);
+  --shelf: var(--dex-well);
+  --shelf-rail: var(--dex-panel-mid);
+  --ink: var(--dex-ink);
+  --paper: var(--dex-paper);
+  --paper-hi: var(--dex-panel-hi);
+  --paper-edge: var(--dex-ghost-edge);
+  --rule: var(--dex-ghost-rule);
+  --muted: var(--dex-mute);
+  --brass: var(--dex-accent-hi);
+  --hot: var(--dex-bad);
+  --cream: var(--dex-panel);
+  --mute: var(--dex-mute);
+  --line: var(--dex-strip-rule);
+  --mono: var(--dex-font-mono);
+}
+html[data-theme]:not([data-theme="native"]) .pn-bar {
+  background: var(--dex-strip);
+  color: var(--dex-strip-ink);
+  border-color: var(--dex-strip-rule);
+}

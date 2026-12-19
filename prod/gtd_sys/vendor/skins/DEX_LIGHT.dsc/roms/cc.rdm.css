@@ -1,0 +1,5 @@
+/* DEX_LIGHT / cc.rdm - retired (skinroles2 20261119).
+ * ROSEDOC MED now paints its header (dex-shell), shelf, marks bar, plain view, menus, modals and
+ * status line from the shared --dex-role-* answers (its app.css maps every --med-* token to them).
+ * The page you write on follows the --dex-role-page* roles.
+ * The old rules are in an earlier backup archive, ROM_DECK_pre_skinroles2_*.zip. */

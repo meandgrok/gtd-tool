@@ -1,0 +1,18 @@
+{
+  "title": "GTD",
+  "sku": "bb.gtd",
+  "id": "bb.gtd",
+  "profile": "desk",
+  "width": 980,
+  "height": 680,
+  "debug": false,
+  "port": 43183,
+  "spawn": [
+    "python",
+    "prod\\gtd_sys\\server.py"
+  ],
+  "description": "Going To Do, Get Things Done, Got It Done. Bins of index cards. Extract the to-dos and mark the next step.",
+  "producer_id": "bb",
+  "producer": "Big Box",
+  "producer_chip": "bb"
+}
