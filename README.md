@@ -2,7 +2,7 @@
 
 # GTD · bb.gtd
 
-![Drive it with your agent](https://img.shields.io/badge/%E2%9C%A6-drive%20it%20with%20your%20agent-6d28d9?style=for-the-badge&labelColor=b45309)
+![Drive it with Grok!](https://img.shields.io/badge/%E2%9C%A6-Drive%20it%20with%20Grok%21-6d28d9?style=for-the-badge&labelColor=b45309)
 
 **Early-stage production — runs.**
 
@@ -20,7 +20,7 @@ it follows the work on the card.
 
 Port: **43183** (loopback only, `127.0.0.1`).
 
-## Drive it with your agent
+## Drive it with Grok!
 
 GTD can be driven hands-free by an AI agent. Talk to your agent in chat
 ("add a card for the dentist to the House bin", "what's next on the studio
@@ -33,6 +33,10 @@ GTD page to the bin and card it just touched, and a **"Grok is in"** marker
 shows where it is, so you and the agent stay on the same card. If you are
 typing or editing at that moment, the page waits and offers a small **Go**
 button instead of jumping away from you. Click Follow to stop following.
+
+Grok is the agent this was built with, but it isn't tied to Grok: any AI
+agent that can run commands in a terminal on your computer can drive it
+the same way, using GTD's command-line tools.
 
 A few things an agent can do from a terminal, while GTD is running:
 
