@@ -2,6 +2,8 @@
 
 # GTD · bb.gtd
 
+![Drive it with your agent](https://img.shields.io/badge/%E2%9C%A6-drive%20it%20with%20your%20agent-6d28d9?style=for-the-badge&labelColor=b45309)
+
 **Early-stage production — runs.**
 
 Going To Do. Get Things Done. Got It Done.
@@ -17,6 +19,36 @@ left, it is **Got It Done**. The lane is not a column you drag a card into;
 it follows the work on the card.
 
 Port: **43183** (loopback only, `127.0.0.1`).
+
+## Drive it with your agent
+
+GTD can be driven hands-free by an AI agent. Talk to your agent in chat
+("add a card for the dentist to the House bin", "what's next on the studio
+project?") and it can read and update your bins, cards, and steps through
+GTD's command-line tools, `prod/gtd_sys/gtd.py` and `prod/gtd_sys/gtd_view.py`.
+
+And you can watch it happen. The GTD page has a **Follow** button (on by
+default). While Follow is on, each change the agent makes moves your open
+GTD page to the bin and card it just touched, and a **"Grok is in"** marker
+shows where it is, so you and the agent stay on the same card. If you are
+typing or editing at that moment, the page waits and offers a small **Go**
+button instead of jumping away from you. Click Follow to stop following.
+
+A few things an agent can do from a terminal, while GTD is running:
+
+```
+python prod/gtd_sys/gtd.py capture --title "Book the dentist" --bin House --step "Call the office"
+python prod/gtd_sys/gtd.py step add --card "Book the dentist" --text "Check insurance" --next
+python prod/gtd_sys/gtd.py done --card "Book the dentist"
+python prod/gtd_sys/gtd.py next
+python prod/gtd_sys/gtd.py view goto --bin House --card "Book the dentist"
+```
+
+Changes move your page to the touched card unless the agent adds
+`--no-focus`. `view goto` moves the page without changing anything, and
+`gtd_view.py goto --bin NAME --card TITLE` does the same. Reading commands
+such as `find`, `next`, `dashboard`, and `review` leave your view alone.
+`python prod/gtd_sys/gtd.py --help` lists every command.
 
 ## What it does
 
