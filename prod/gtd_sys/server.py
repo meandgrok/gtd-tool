@@ -51,15 +51,19 @@ STORE = Path(os.environ.get("GTD_STORE") or (ROM / "store"))
 def _skins_dir(start: Path) -> Path:
     env = os.environ.get("DECK_BUILTIN_SKINS", "").strip()
     if env:
-        return Path(os.path.expandvars(os.path.expanduser(env)))
-    for q in [start, *start.resolve().parents]:
-        cand = q / ".mypi" / "skins"
+        cand = Path(os.path.expandvars(os.path.expanduser(env)))
         if (cand / "dsc_serve.py").is_file():
             return cand
     for q in [start, *start.resolve().parents]:
-        cand = q / "Maker_CC" / "ROM_DECK" / "skins"
-        if (cand / "dsc_serve.py").is_file():
-            return cand
+        for rel in (
+            (".mypi", "skins"),
+            ("skins",),
+            ("_hostdata", "skins"),
+            ("Maker_CC", "ROM_DECK", "skins"),
+        ):
+            cand = q.joinpath(*rel)
+            if (cand / "dsc_serve.py").is_file():
+                return cand
     bundled = start / "vendor" / "skins"
     if (bundled / "dsc_serve.py").is_file():
         return bundled
