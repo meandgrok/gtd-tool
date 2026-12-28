@@ -455,9 +455,33 @@
     if (followOn()) pollFollow();
   });
 
+  var sayTimer = 0;
   function say(msg, bad) {
     statusEl.textContent = msg || "";
     statusEl.classList.toggle("bad", !!bad);
+    if (sayTimer) clearTimeout(sayTimer);
+    statusEl.classList.toggle("is-shown", !!msg);
+    if (msg) {
+      sayTimer = setTimeout(function () {
+        statusEl.classList.remove("is-shown");
+        statusEl.textContent = "";
+      }, bad ? 5200 : 3600);
+      rwHostToast(msg, bad ? "error" : "info");
+    }
+  }
+
+  /* Rosewood OS toast bridge: when seated on the desk, every planBIN toast is forwarded to the
+     host's unified top-center toast bus (and so to the Mira Terminal session log). */
+  function rwHosted() {
+    var h = document.documentElement;
+    if (h.getAttribute("data-rosewood-hosted") === "true" || h.getAttribute("data-rw-framed") === "true") return true;
+    try { return window.self !== window.top; } catch (err) { return true; }
+  }
+  function rwHostToast(message, kind) {
+    if (!message || !rwHosted()) return;
+    try {
+      window.parent.postMessage({ type: "rosewood:toast", message: String(message), text: String(message), kind: kind || "info", rom: "bb.gtd", source: "planBIN" }, "*");
+    } catch (err) { /* host bridge optional */ }
   }
 
   function api(path, opts) {
@@ -1153,13 +1177,14 @@
   }
 
   function renderHome() {
-    capTitle.textContent = "DASHBOARD";
-    document.title = "Dashboard · GTD";
+    capTitle.textContent = "planBIN · Dashboard";
+    document.title = "planBIN · Dashboard";
     var home = el("div", "home");
     var bar = el("div", "toolbar");
-    var add = el("button", "", "New bin");
+    var add = el("button", "rw-btn-primary rw-new-bin", "+ New Bin");
     add.type = "button";
-    add.addEventListener("click", openBin);
+    add.setAttribute("data-tip", "New bin (N)");
+    add.addEventListener("click", function () { openBin(); });
     bar.appendChild(add);
     var openBins = state.bins.filter(function (b) { return !isClosed(b); });
     var closedBins = state.bins.filter(isClosed);
@@ -1193,6 +1218,7 @@
     bar.appendChild(el("span", "spacer"));
     bar.appendChild(followButton());
     home.appendChild(bar);
+    home.appendChild(el("h1", "rw-canvas-title", "Dashboard"));
     home.appendChild(el("p", "legend", laneName("going") + ". " + laneName("doing") + ". " + laneName("done") + "."));
     openBins = sortedOpenBins(openBins);
     if (!state.bins.length) {
@@ -1241,17 +1267,19 @@
         handle.title = "Drag to reorder. Alt+Up or Alt+Down to move.";
         handle.setAttribute("aria-label", "Reorder " + (b.name || "bin"));
         handle.tabIndex = 0;
-        var up = el("button", "dash-shift", "\u2191");
+        var up = el("button", "dash-shift");
         up.type = "button";
         up.title = "Move up";
         up.setAttribute("aria-label", "Move " + (b.name || "bin") + " up");
         up.disabled = openBins[0] && openBins[0].id === b.id;
+        up.appendChild(rwIcon("up"));
         up.addEventListener("click", function () { moveDashBin(b.id, -1); });
-        var down = el("button", "dash-shift", "\u2193");
+        var down = el("button", "dash-shift");
         down.type = "button";
         down.title = "Move down";
         down.setAttribute("aria-label", "Move " + (b.name || "bin") + " down");
         down.disabled = openBins[openBins.length - 1] && openBins[openBins.length - 1].id === b.id;
+        down.appendChild(rwIcon("down"));
         down.addEventListener("click", function () { moveDashBin(b.id, 1); });
         box.addEventListener("keydown", function (e) {
           if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
@@ -1340,8 +1368,8 @@
   function renderInside() {
     var bin = currentBin();
     if (!bin) { state.bin = ""; renderHome(); return; }
-    capTitle.textContent = "CURRENT BIN: " + bin.name;
-    document.title = bin.name + " · GTD";
+    capTitle.textContent = "planBIN · " + bin.name;
+    document.title = "planBIN · " + bin.name;
     var n = counts(bin);
 
     var bar = el("div", "toolbar");
@@ -1382,6 +1410,7 @@
     });
     var make = el("button", "", "Capture");
     make.type = "button";
+    make.className = "rw-btn-primary";
     make.title = "Capture a card into Going To Do";
     make.addEventListener("click", openCardDlg);
     var dashBtn = el("button", "", "Dashboard");
@@ -1398,6 +1427,11 @@
     bar.appendChild(lanes);
     bar.appendChild(el("span", "spacer"));
     bar.appendChild(paint);
+    var newBinBtn = el("button", "rw-new-bin", "+ New Bin");
+    newBinBtn.type = "button";
+    newBinBtn.setAttribute("data-tip", "New bin (N)");
+    newBinBtn.addEventListener("click", function () { openBin(); });
+    bar.appendChild(newBinBtn);
     bar.appendChild(make);
     bar.appendChild(followButton());
     app.appendChild(bar);
@@ -2154,8 +2188,9 @@
     var remove = el("button", "", "Remove");
     remove.type = "button";
     remove.addEventListener("click", function () {
-      if (!confirm("Remove this card?")) return;
-      act("/api/cards/" + enc(card.id) + "?b=" + enc(state.bin), "DELETE");
+      rwAsk({ title: "Remove this card?", message: "The card and its to-dos are removed.", ok: "Remove" }).then(function (yes) {
+        if (yes) act("/api/cards/" + enc(card.id) + "?b=" + enc(state.bin), "DELETE");
+      });
     });
     actions.appendChild(remove);
     face.appendChild(actions);
@@ -2183,7 +2218,12 @@
   }
 
   function removeBin(bin) {
-    if (!confirm("Remove \"" + bin.name + "\"? Its cards go with it.")) return;
+    rwAsk({ title: "Remove \"" + bin.name + "\"?", message: "Its cards go with it.", ok: "Remove" }).then(function (yes) {
+      if (yes) removeBinNow(bin);
+    });
+  }
+
+  function removeBinNow(bin) {
     send("/api/bins/" + enc(bin.id), "DELETE").then(function (j) {
       if (!j.ok) { say(j.error || "could not remove", true); return; }
       take(j);
@@ -2303,4 +2343,334 @@
   }
 
   load();
+
+  /* =====================================================================
+     planBIN · Rosewood OS HIG posh pass: rail of bins, + New Bin everywhere,
+     custom tooltips, custom confirm modal, right-click menus with icons,
+     keyboard shortcuts. Appended; uses the functions above.
+     ===================================================================== */
+
+  function rwAsk(opts) {
+    var dlg = $("#askDlg");
+    $("#askTitle").textContent = opts.title || "Are you sure?";
+    $("#askMsg").textContent = opts.message || "";
+    $("#askOk").textContent = opts.ok || "OK";
+    return new Promise(function (resolve) {
+      function done() {
+        dlg.removeEventListener("close", done);
+        resolve(dlg.returnValue === "ok");
+      }
+      dlg.returnValue = "";
+      dlg.addEventListener("close", done);
+      dlg.showModal();
+      $("#askCancel").focus();
+    });
+  }
+  $("#askCancel").addEventListener("click", function () { $("#askDlg").close("cancel"); });
+  $("#askForm").addEventListener("submit", function () { $("#askDlg").returnValue = "ok"; });
+
+  /* ---- title -> data-tip (zero browser-default tooltips) ---- */
+  function rwRetip(root) {
+    var nodes = (root || document).querySelectorAll("[title]");
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var t = n.getAttribute("title");
+      n.removeAttribute("title");
+      if (t) n.setAttribute("data-tip", t);
+    }
+  }
+  new MutationObserver(function () { rwRetip(document); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["title"] });
+
+  var rwTip = $("#rwTip");
+  var rwTipFor = null;
+  function rwShowTip(target) {
+    var text = target.getAttribute("data-tip");
+    if (!text) return;
+    rwTip.textContent = text;
+    rwTip.hidden = false;
+    var r = target.getBoundingClientRect();
+    var tr = rwTip.getBoundingClientRect();
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - tr.width / 2), window.innerWidth - tr.width - 8);
+    var top = r.bottom + 7;
+    if (top + tr.height > window.innerHeight - 6) top = r.top - tr.height - 7;
+    rwTip.style.left = Math.round(left) + "px";
+    rwTip.style.top = Math.round(top) + "px";
+    rwTipFor = target;
+  }
+  function rwHideTip() { rwTip.hidden = true; rwTipFor = null; }
+  document.addEventListener("pointerover", function (e) {
+    var t = e.target.closest && e.target.closest("[data-tip]");
+    if (t && t !== rwTipFor) { rwHideTip(); rwShowTip(t); }
+    else if (!t) rwHideTip();
+  });
+  document.addEventListener("pointerout", function (e) {
+    if (rwTipFor && !(e.relatedTarget && rwTipFor.contains(e.relatedTarget))) rwHideTip();
+  });
+  document.addEventListener("focusin", function (e) {
+    var t = e.target.closest && e.target.closest("[data-tip]");
+    if (t && e.target.matches && e.target.matches(":focus-visible")) rwShowTip(t);
+  });
+  document.addEventListener("focusout", rwHideTip);
+  document.addEventListener("pointerdown", rwHideTip, true);
+  window.addEventListener("scroll", rwHideTip, true);
+
+  /* ---- icons (Rosewood line language, currentColor) ---- */
+  var RW_ICONS = {
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    dash: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M7 13h4M7 16h6"/>',
+    bin: '<path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5Z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/>',
+    rename: '<rect x="3.5" y="6.5" width="17" height="11" rx="2"/><path d="M12 9v6M10 9h4M10 15h4M7 10.5v3"/>',
+    trash: '<path d="M4.5 7h15"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l1 12.2h9L17.5 7"/><path d="M10 10.5v5.5M14 10.5v5.5"/>',
+    up: '<path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>',
+    down: '<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>',
+    capture: '<path d="M5 4.5h14v15H5z"/><path d="M12 8.5v7M8.5 12h7"/>',
+    keys: '<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M8 14h8"/>',
+    edit: '<path d="M4.5 19.5h4l10-10a2 2 0 0 0-4-4l-10 10Z"/><path d="m13.5 6.5 4 4"/>',
+    open: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'
+  };
+  function rwIcon(name) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("class", "rw-ic");
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("focusable", "false");
+    s.innerHTML = RW_ICONS[name] || RW_ICONS.bin;
+    return s;
+  }
+
+  /* ---- rail of bins ---- */
+  var RW_RAIL_SHUT_KEY = "bb.gtd.rwRailShut";
+  var rwRailQuery = "";
+  function rwRailShut(shut) {
+    var body = $("#rwBody");
+    body.classList.toggle("is-rail-shut", shut);
+    $("#rwRailOpen").hidden = true; /* the collapsed strip keeps the same toggle in place */
+    $("#rwRailShut").setAttribute("aria-expanded", shut ? "false" : "true");
+    try { localStorage.setItem(RW_RAIL_SHUT_KEY, shut ? "1" : "0"); } catch (err) { /* convenience */ }
+  }
+  function rwToggleRail() {
+    var shut = !$("#rwBody").classList.contains("is-rail-shut");
+    rwRailShut(shut);
+    $("#rwRailShut").setAttribute("data-tip", shut ? "Show the bins (Ctrl B)" : "Hide the bins (Ctrl B)");
+    $("#rwRailShut").setAttribute("aria-label", shut ? "Show the bins" : "Hide the bins");
+  }
+  $("#rwRailShut").addEventListener("click", rwToggleRail);
+  $("#rwRailOpen").addEventListener("click", rwToggleRail);
+  $("#rwRailNew").addEventListener("click", function () { openBin(); });
+  $("#rwRailSearch").addEventListener("input", function (e) { rwRailQuery = e.target.value.trim().toLowerCase(); paintRail(); });
+  $("#rwRailSearch").addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.target.value = ""; rwRailQuery = ""; paintRail(); e.target.blur(); }
+    if (e.key === "Enter") {
+      var first = $("#rwPlaces .rw-place[data-bin]");
+      if (first) first.click();
+    }
+  });
+  try { if (localStorage.getItem(RW_RAIL_SHUT_KEY) === "1") rwRailShut(true); } catch (err) { /* convenience */ }
+
+  function rwPlace(label, icon, fn, opts) {
+    opts = opts || {};
+    var b = el("button", "rw-place" + (opts.on ? " on" : "") + (opts.closed ? " is-closed" : ""));
+    b.type = "button";
+    if (opts.bin) b.setAttribute("data-bin", opts.bin.id);
+    if (opts.bin) {
+      var dot = el("span", "rw-place-dot");
+      if (opts.bin.color) dot.style.background = opts.bin.color;
+      b.appendChild(dot);
+    } else if (icon) {
+      b.appendChild(rwIcon(icon));
+    }
+    b.appendChild(el("span", "rw-place-name", label));
+    if (opts.count != null) b.appendChild(el("span", "rw-place-n", String(opts.count)));
+    if (opts.on) b.setAttribute("aria-current", "page");
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  function paintRail() {
+    var list = $("#rwPlaces");
+    if (!list) return;
+    list.textContent = "";
+    var q = rwRailQuery;
+    list.appendChild(rwPlace("Dashboard", "dash", function () { if (state.bin) goHome(); }, { on: !state.bin }));
+    var open = state.bins.filter(function (b) { return !isClosed(b); });
+    var closed = state.bins.filter(isClosed);
+    if (q) {
+      open = open.filter(function (b) { return String(b.name || "").toLowerCase().indexOf(q) >= 0; });
+      closed = closed.filter(function (b) { return String(b.name || "").toLowerCase().indexOf(q) >= 0; });
+    }
+    list.appendChild(el("p", "rw-place-head", "Bins"));
+    if (!open.length) list.appendChild(el("p", "rw-place-empty", q ? "No bins match." : "No bins yet."));
+    open.forEach(function (b) {
+      var n = counts(b);
+      list.appendChild(rwPlace(b.name, "", function () {
+        if (b.id === state.bin) return;
+        flush().then(function () { enter(b.id); });
+      }, { bin: b, on: b.id === state.bin, count: (n.going || 0) + (n.doing || 0) }));
+    });
+    if (closed.length) {
+      list.appendChild(el("p", "rw-place-head", "Closed"));
+      closed.forEach(function (b) {
+        list.appendChild(rwPlace(b.name, "", function () {
+          if (b.id === state.bin) return;
+          flush().then(function () { enter(b.id); });
+        }, { bin: b, on: b.id === state.bin, closed: true }));
+      });
+    }
+  }
+
+  var rwRenderBase = render;
+  render = function () {
+    rwRenderBase();
+    paintRail();
+    rwRetip(document);
+  };
+
+  /* ---- right-click menus ---- */
+  var rwCtx = el("div", "rw-ctx-menu");
+  rwCtx.id = "rwCtx";
+  rwCtx.setAttribute("role", "menu");
+  rwCtx.setAttribute("data-dsc-role", "menu");
+  rwCtx.hidden = true;
+  document.body.appendChild(rwCtx);
+  function rwCloseCtx() { rwCtx.hidden = true; rwCtx.textContent = ""; }
+  function rwCtxItem(label, icon, fn, opts) {
+    opts = opts || {};
+    var b = el("button", "rw-ctx-item" + (opts.danger ? " is-danger" : ""));
+    b.type = "button";
+    b.setAttribute("role", "menuitem");
+    b.appendChild(rwIcon(icon));
+    b.appendChild(document.createTextNode(label));
+    if (opts.key) b.appendChild(el("span", "rw-ctx-key", opts.key));
+    b.addEventListener("click", function () { rwCloseCtx(); fn(); });
+    rwCtx.appendChild(b);
+    return b;
+  }
+  function rwCtxSep() { rwCtx.appendChild(el("hr")); }
+  function rwOpenCtx(x, y) {
+    rwCtx.hidden = false;
+    var r = rwCtx.getBoundingClientRect();
+    rwCtx.style.left = Math.round(Math.min(x, window.innerWidth - r.width - 8)) + "px";
+    rwCtx.style.top = Math.round(Math.min(y, window.innerHeight - r.height - 8)) + "px";
+    var first = rwCtx.querySelector("button");
+    if (first) first.focus();
+  }
+  document.addEventListener("contextmenu", function (e) {
+    var t = e.target;
+    rwCloseCtx();
+    var field = t.closest && t.closest("input, textarea");
+    var binBox = t.closest && t.closest(".dash-bin[data-bin], .rw-place[data-bin]");
+    var cardRowEl = t.closest && t.closest(".row[data-card], .card[data-card]");
+    if (field) return;
+    if (binBox) {
+      var bin = findBin(binBox.getAttribute("data-bin"));
+      if (!bin) return;
+      e.preventDefault();
+      rwCtxItem("Open bin", "open", function () { if (bin.id !== state.bin) flush().then(function () { enter(bin.id); }); });
+      rwCtxItem("Rename bin…", "rename", function () { openBin(bin); }, { key: "F2" });
+      if (!isClosed(bin) && !state.bin) {
+        var openBins = state.bins.filter(function (b) { return !isClosed(b); });
+        var idx = openBins.indexOf(bin);
+        if (idx > 0) rwCtxItem("Move up", "up", function () { moveDashBin(bin.id, -1); }, { key: "Alt ↑" });
+        if (idx >= 0 && idx < openBins.length - 1) rwCtxItem("Move down", "down", function () { moveDashBin(bin.id, 1); }, { key: "Alt ↓" });
+      }
+      rwCtxSep();
+      rwCtxItem("New bin…", "plus", function () { openBin(); }, { key: "N" });
+      rwCtxItem("Remove bin…", "trash", function () { removeBin(bin); }, { danger: true });
+      rwOpenCtx(e.clientX, e.clientY);
+      return;
+    }
+    if (cardRowEl && state.bin) {
+      var cid = cardRowEl.getAttribute("data-card");
+      e.preventDefault();
+      rwCtxItem("Open card", "open", function () {
+        flush().then(function () { state.card = cid; state.editing = false; writePlace(); render(); });
+      });
+      rwCtxItem("Edit card", "edit", function () {
+        flush().then(function () { state.card = cid; state.editing = true; state.focus = "title"; writePlace(); render(); });
+      }, { key: "E" });
+      rwOpenCtx(e.clientX, e.clientY);
+      return;
+    }
+    if (t.closest && t.closest(".rw-canvas, .rw-rail")) {
+      e.preventDefault();
+      rwCtxItem("New bin…", "plus", function () { openBin(); }, { key: "N" });
+      if (state.bin) {
+        var cur = currentBin();
+        rwCtxItem("Capture a card…", "capture", function () { openCardDlg(); }, { key: "C" });
+        if (cur) rwCtxItem("Rename this bin…", "rename", function () { openBin(cur); }, { key: "F2" });
+        rwCtxItem("Dashboard", "dash", function () { goHome(); }, { key: "D" });
+      }
+      rwCtxSep();
+      rwCtxItem("Keyboard shortcuts", "keys", function () { rwShowKeys(); }, { key: "?" });
+      rwOpenCtx(e.clientX, e.clientY);
+    }
+  });
+  document.addEventListener("pointerdown", function (e) { if (!rwCtx.hidden && !rwCtx.contains(e.target)) rwCloseCtx(); }, true);
+  rwCtx.addEventListener("keydown", function (e) {
+    var items = [].slice.call(rwCtx.querySelectorAll("button"));
+    var i = items.indexOf(document.activeElement);
+    if (!items.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+
+  /* ---- keyboard shortcuts ---- */
+  function rwShowKeys() {
+    var d = $("#keysDlg");
+    if (d.open) { d.close(); return; }
+    d.showModal();
+  }
+  $("#keysClose").addEventListener("click", function () { $("#keysDlg").close(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !rwCtx.hidden) { rwCloseCtx(); return; }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "b" || e.key === "B")) {
+      e.preventDefault();
+      rwToggleRail();
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "F2" && !document.querySelector("dialog[open]") && state.bin && currentBin()) {
+      var ae = document.activeElement;
+      if (ae && /^(input|textarea|select)$/i.test(ae.tagName)) return;
+      e.preventDefault(); openBin(currentBin()); return;
+    }
+    if (typingNow()) return;
+    if (e.key === "n" || e.key === "N") { e.preventDefault(); openBin(); }
+    else if ((e.key === "c" || e.key === "C") && state.bin) { e.preventDefault(); openCardDlg(); }
+    else if ((e.key === "d" || e.key === "D") && state.bin) { e.preventDefault(); goHome(); }
+    else if (e.key === "/") {
+      e.preventDefault();
+      if ($("#rwBody").classList.contains("is-rail-shut")) rwRailShut(false);
+      $("#rwRailSearch").focus();
+    } else if ((e.key === "e" || e.key === "E") && state.bin && state.card && !state.editing) { e.preventDefault(); startEdit(); }
+    else if (e.key === "?") { e.preventDefault(); rwShowKeys(); }
+  });
+
+  /* jump menu icons */
+  var rwJumpBase = openJump;
+  openJump = function (anchor) {
+    rwJumpBase(anchor);
+    var menu = app.querySelector(".jump-menu");
+    if (!menu) { anchor.setAttribute("aria-expanded", "false"); return; }
+    anchor.setAttribute("aria-expanded", "true");
+    menu.setAttribute("data-dsc-role", "menu");
+    [].forEach.call(menu.querySelectorAll(".jump-item"), function (b) {
+      var label = b.textContent.trim();
+      var icon = label === "New bin" ? "plus" : label === "All bins" ? "dash" : "";
+      if (label === "New bin") b.lastChild.textContent = "+ New Bin";
+      if (icon) { var d0 = b.querySelector('.dot'); if (d0) d0.remove(); b.insertBefore(rwIcon(icon), b.firstChild); }
+      else {
+        var dot = b.querySelector(".dot");
+        if (dot && !dot.style.background) dot.style.background = "var(--rw-brass)";
+      }
+    });
+    rwRetip(document);
+  };
+  document.addEventListener("click", function () {
+    var jb = app.querySelector(".jump-btn");
+    if (jb) jb.setAttribute("aria-expanded", app.querySelector(".jump-menu") ? "true" : "false");
+  });
+
+  rwRetip(document);
+
 })();

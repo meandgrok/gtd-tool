@@ -2,24 +2,78 @@
 <html lang="en" data-theme="DEX_DARK">
 <head>
   <meta charset="utf-8" />
+  <script>/* Inside any iframe (Rosewood OS window) never paint planBIN's own header, even before the desk marks hosted mode */
+  try { if (window.self !== window.top) document.documentElement.setAttribute("data-rw-framed", "true"); } catch (e) { document.documentElement.setAttribute("data-rw-framed", "true"); }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GTD</title>
+  <title>planBIN</title>
   <link rel="stylesheet" href="app.css?v=20261210-tododone" />
   <script src="/skins/dsc-load.js" data-rom="bb.gtd" data-pick></script>
 </head>
 <body>
-  <header class="dex-shell" data-deck-chrome data-deck-drag data-deck-drag-root data-deck-controls="min,max,close">
-    <span class="dex-shell-spine" aria-hidden="true"></span>
-    <span class="chip gtd-chip dex-shell-chip" data-deck-menu title="Menu">GTD</span>
-    <span class="title dex-shell-mark" id="capTitle" data-shell-stamp="NEXT STEP">GTD</span>
-    <span class="spacer"></span>
-    <span class="dex-shell-tape" aria-hidden="true"></span>
+  <header class="rw-win-bar" data-rw-standalone-header data-deck-chrome data-deck-drag data-deck-drag-root data-deck-controls="min,max,close">
+    <span class="rw-cart-btn" data-deck-menu aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+    </span>
+    <span class="rw-win-title" id="capTitle">planBIN</span>
+    <span class="rw-win-drag"></span>
     <div data-deck-window-controls></div>
   </header>
-  <div class="app" id="app"></div>
-  <p class="status" id="status"></p>
+  <div class="rw-body" id="rwBody">
+    <aside class="rw-rail" id="rwRail" aria-label="Bins">
+      <div class="rw-rail-top">
+        <button type="button" class="rw-ghost-btn rw-rail-toggle" id="rwRailShut" data-tip="Hide the bins (Ctrl B)" aria-label="Hide the bins" aria-expanded="true">
+          <svg class="rw-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/><path d="m15.5 9.5-2.5 2.5 2.5 2.5"/></svg>
+        </button>
+        <label class="rw-rail-search">
+          <svg class="rw-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.75" cy="10.75" r="6.25"/><path d="m19.5 19.5-4.1-4.1"/></svg>
+          <input id="rwRailSearch" type="search" placeholder="Search bins" aria-label="Search bins" autocomplete="off" spellcheck="false" />
+        </label>
+      </div>
+      <nav class="rw-place-list" id="rwPlaces" aria-label="Bins"></nav>
+      <div class="rw-rail-foot">
+        <button type="button" class="rw-btn-primary rw-rail-new" id="rwRailNew" data-tip="New bin (N)">+ New Bin</button>
+      </div>
+    </aside>
+    <button type="button" class="rw-ghost-btn rw-rail-open" id="rwRailOpen" data-tip="Show the bins (Ctrl B)" aria-label="Show the bins" aria-expanded="false" hidden>
+      <svg class="rw-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/><path d="m13 9.5 2.5 2.5-2.5 2.5"/></svg>
+    </button>
+    <main class="rw-canvas">
+      <div class="app" id="app"></div>
+    </main>
+  </div>
+  <p class="status rw-toast" id="status" role="status" aria-live="polite"></p>
+  <div class="rw-tooltip" id="rwTip" role="tooltip" hidden></div>
 
-  <dialog id="binDlg">
+  <dialog id="askDlg" class="rw-modal">
+    <form method="dialog" id="askForm">
+      <p class="dlg-title" id="askTitle">Remove?</p>
+      <p class="dlg-note" id="askMsg"></p>
+      <div class="dlg-row">
+        <button type="button" class="ghost" id="askCancel">Cancel</button>
+        <button type="submit" class="rw-danger-btn" id="askOk">Remove</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="keysDlg" class="rw-modal">
+    <p class="dlg-title">Keyboard shortcuts</p>
+    <dl class="rw-keys">
+      <dt>N</dt><dd>New bin</dd>
+      <dt>C</dt><dd>Capture a card (inside a bin)</dd>
+      <dt>D</dt><dd>Dashboard</dd>
+      <dt>Ctrl B</dt><dd>Show or hide the bins</dd>
+      <dt>/</dt><dd>Search bins</dd>
+      <dt>F2</dt><dd>Rename this bin</dd>
+      <dt>E</dt><dd>Edit the open card</dd>
+      <dt>Alt ↑ / Alt ↓</dt><dd>Move a bin on the dashboard</dd>
+      <dt>?</dt><dd>Keyboard shortcuts</dd>
+      <dt>Esc</dt><dd>Close a menu or dialog, or finish editing</dd>
+    </dl>
+    <div class="dlg-row"><button type="button" class="ghost" id="keysClose">Close</button></div>
+  </dialog>
+
+  <dialog id="binDlg" class="rw-modal">
     <form method="dialog" id="binForm">
       <p class="dlg-title" id="binDlgTitle">New bin</p>
       <label>Name <input id="binName" type="text" maxlength="48" autocomplete="off" required /></label>
@@ -32,7 +86,7 @@
     </form>
   </dialog>
 
-  <dialog id="cardDlg">
+  <dialog id="cardDlg" class="rw-modal">
     <form method="dialog" id="cardForm">
       <p class="dlg-title">Capture</p>
       <label>What's on your mind
