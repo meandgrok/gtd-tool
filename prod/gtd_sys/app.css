@@ -1803,3 +1803,90 @@ html[data-rosewood-hosted="true"] .status.rw-toast, html[data-rw-framed="true"] 
 .rw-rail-open, .rw-rail-open[hidden] { display: none !important; }
 /* hosted: the host draws the unified toast, so the in-ROM copy stays hidden */
 html[data-rosewood-hosted="true"] .status.rw-toast, html[data-rw-framed="true"] .status.rw-toast { display: none !important; }
+
+/* ---- HIG re-audit fixes: quiet inside-bin toolbar, narrow windows ---- */
+.toolbar .rw-ghost-btn,
+.toolbar .rw-ghost-btn:hover {
+  width: 32px; height: 32px; min-width: 32px; flex: 0 0 32px; padding: 0;
+  border: 0 !important; box-shadow: none !important; border-radius: 8px;
+}
+.toolbar .rw-ghost-btn { background: transparent !important; }
+.toolbar .rw-ghost-btn:hover { background: var(--rw-menu-hover) !important; }
+.toolbar .follow-btn.on,
+.toolbar .follow-btn.on:hover { background: var(--rw-select) !important; color: var(--rw-brass); border: 0 !important; }
+.toolbar .rw-ghost-btn .rw-ic { width: 17px; height: 17px; }
+.toolbar .rw-btn-primary { white-space: nowrap; }
+.toolbar .lanes { flex: 0 0 auto; }
+.toolbar .lanes button { white-space: nowrap; }
+.bin-caption-edit { min-width: 0; width: min(280px, 100%); }
+
+@media (max-width: 960px) {
+  /* the bins rail rests as the slim 48px strip */
+  .rw-body { grid-template-columns: 48px minmax(0, 1fr); }
+  .rw-body .rw-rail { display: flex; padding: 12px 8px; align-items: flex-start; gap: 12px; }
+  .rw-body .rw-rail-top { flex-direction: column; width: 100%; align-items: flex-start; }
+  .rw-body .rw-rail-search { display: none; }
+  .rw-body .rw-place-list { width: 100%; align-items: flex-start; }
+  .rw-body .rw-place { justify-content: center; padding: 4px 0; width: 34px; }
+  .rw-body .rw-place .rw-place-name, .rw-body .rw-place .rw-place-n, .rw-body .rw-place-head, .rw-body .rw-place-empty { display: none; }
+  .rw-body .rw-place .rw-ic { color: var(--rw-ink); }
+  .rw-body .rw-rail-foot { width: 100%; display: flex; justify-content: flex-start; }
+  .rw-body .rw-rail-new { width: 34px; min-width: 34px; padding: 0; font-size: 0; height: 34px; }
+  .rw-body .rw-rail-new::before { content: "+"; font-size: 18px; font-weight: 600; }
+  .rw-body .home, .rw-body .toolbar, .rw-body .follow-chip.grok-banner { padding-left: 28px; }
+
+  /* opened: a slide-over on top of the workspace, toggle unmoved */
+  .rw-body.is-rail-peek .rw-rail {
+    position: absolute; left: 0; top: 0; bottom: 0; width: var(--rw-rail-w); z-index: 40;
+    padding: 12px 10px 12px 8px; align-items: stretch; gap: 10px;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.28);
+  }
+  .rw-body.is-rail-peek .rw-rail-top { flex-direction: row; align-items: flex-start; }
+  .rw-body.is-rail-peek .rw-rail-search { display: flex; }
+  .rw-body.is-rail-peek .rw-place-list { align-items: stretch; }
+  .rw-body.is-rail-peek .rw-place { justify-content: flex-start; padding: 4px 9px; width: 100%; }
+  .rw-body.is-rail-peek .rw-place .rw-place-name { display: block; }
+  .rw-body.is-rail-peek .rw-place .rw-place-n { display: inline; }
+  .rw-body.is-rail-peek .rw-place-head { display: block; }
+  .rw-body.is-rail-peek .rw-place-empty { display: block; }
+  .rw-body.is-rail-peek .rw-rail-foot { justify-content: stretch; }
+  .rw-body.is-rail-peek .rw-rail-new { width: 100%; min-width: 0; padding: 6px 14px; font-size: inherit; height: auto; }
+  .rw-body.is-rail-peek .rw-rail-new::before { content: none; }
+
+  .toolbar { flex-wrap: wrap; row-gap: 6px; padding-right: 16px; }
+  .toolbar .spacer { flex: 1 1 0; }
+
+  /* bin view: profile + cards on the left, the open card gets real width */
+  .work.has-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto minmax(0, 1fr); }
+  .work.has-profile .bin-profile {
+    grid-column: 1; grid-row: 1; width: auto; flex: none; min-width: 0;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px;
+    border-right: 1px solid var(--gt-cap-rule); border-bottom: 1px solid var(--gt-cap-rule);
+  }
+  .work.has-profile .bin-profile .bin-pic { width: 44px; height: 44px; flex: 0 0 44px; font-size: 16px; }
+  .work.has-profile .bin-profile-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
+  .work.has-profile .bin-profile-status { flex-direction: row; flex-wrap: wrap; margin: 0; }
+  .work.has-profile .bin-profile-about, .work.has-profile .bin-profile-note { display: none; }
+  .work.has-profile .files { grid-column: 1; grid-row: 2; width: auto; min-width: 0; flex: none; }
+  .work.has-profile .view { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+}
+
+@media (max-width: 680px) {
+  /* phone-width: one column; an open card takes the whole canvas */
+  .work.has-profile { display: flex; flex-direction: column; }
+  .work.has-profile .bin-profile { width: 100%; border-right: 0; }
+  .work.has-profile .files { width: 100%; flex: 1 1 auto; max-height: none; border-right: 0; border-bottom: 0; }
+  .work.has-profile .view { flex: 1 1 auto; }
+  .work.has-profile:not(.has-open-card) .view { flex: 0 1 auto; }
+  .work.has-profile.has-open-card .bin-profile,
+  .work.has-profile.has-open-card .files { display: none; }
+  .work.has-profile.has-open-card .view { width: 100%; }
+  .toolbar { padding-right: 10px; }
+  .toolbar .spacer { display: none; }
+}
+
+@media (max-width: 520px) {
+  /* dashboard bin headers: actions drop to their own line instead of colliding with the bin name */
+  .dash-bin .conn-row.dash-bin-head { flex-wrap: wrap; row-gap: 4px; }
+  .dash-bin .dash-bin-head .conn { flex: 1 1 160px; min-width: 0; }
+}

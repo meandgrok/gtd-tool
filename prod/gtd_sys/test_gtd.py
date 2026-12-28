@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -295,7 +296,9 @@ def test_dates_dashboard_and_defer(tmp_path: Path):
     assert "due 2026-11-19" in due.stdout
     follow = run_cli(root, "card", "follow-up", "--card", "nudge the reminder", "--on", "2026-11-20")
     assert follow.returncode == 0, follow.stdout + follow.stderr
-    defer = run_cli(root, "card", "defer", "--card", "team scope quality", "--on", "2026-12-01")
+    # a relative future date, so the deferral is still ahead whenever the suite runs
+    defer_on = (date.today() + timedelta(days=30)).isoformat()
+    defer = run_cli(root, "card", "defer", "--card", "team scope quality", "--on", defer_on)
     assert defer.returncode == 0, defer.stdout + defer.stderr
     assert "Deferred" in defer.stdout
 
@@ -305,7 +308,7 @@ def test_dates_dashboard_and_defer(tmp_path: Path):
     team_text = team.read_text(encoding="utf-8")
     assert "due: '2026-11-19'" in nudge_text
     assert "follow_up: '2026-11-20'" in nudge_text
-    assert "defer_until: '2026-12-01'" in team_text
+    assert f"defer_until: '{defer_on}'" in team_text
     assert "due:" not in team_text
     assert "follow_up:" not in team_text
     # the other chip's original bytes besides the new defer field changed only for team

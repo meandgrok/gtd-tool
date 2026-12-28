@@ -226,9 +226,11 @@
 
   function followButton() {
     var on = followOn();
-    var b = el("button", "follow-btn" + (on ? " on" : ""), "Follow");
+    var b = el("button", "follow-btn rw-ghost-btn" + (on ? " on" : ""));
     b.type = "button";
+    b.appendChild(rwIcon("follow"));
     b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", on ? "Follow: on" : "Follow: off");
     b.title = on ? "Following the bot. Click to stop." : "Follow is off. Click to follow the bot.";
     b.addEventListener("click", function () {
       var next = !followOn();
@@ -490,7 +492,7 @@
     }).then(function (j) {
       if (j && j.reload) setTimeout(load, 0);
       return j;
-    }).catch(function () { return { ok: false, error: "GTD is not answering" }; });
+    }).catch(function () { return { ok: false, error: "planBIN is not answering" }; });
   }
 
   function send(path, method, body) {
@@ -706,7 +708,7 @@
       });
     }).catch(function () {
       busy = false;
-      say("GTD is not answering", true);
+      say("planBIN is not answering", true);
     });
   }
 
@@ -1373,15 +1375,12 @@
     var n = counts(bin);
 
     var bar = el("div", "toolbar");
-    var back = el("button", "jump-btn", "Bins \u25be");
-    back.type = "button";
-    back.title = "Jump to a bin";
-    back.setAttribute("aria-haspopup", "menu");
-    back.addEventListener("click", function () { openJump(back); });
-    var jump = el("span", "jump");
-    jump.appendChild(back);
-    var paint = el("button", "", "Color");
+    /* HIG pass: Dashboard, Bins and + New Bin live in the bins rail, so the inside-bin toolbar
+       keeps only the view tabs, the Color and Follow ghost icons, and Capture. */
+    var paint = el("button", "rw-ghost-btn rw-color-btn");
     paint.type = "button";
+    paint.appendChild(rwIcon("color"));
+    paint.setAttribute("aria-label", "Bin name and color");
     paint.title = "Bin name and color";
     paint.addEventListener("click", function () { openBin(bin); });
     var lanes = el("span", "lanes");
@@ -1413,25 +1412,14 @@
     make.className = "rw-btn-primary";
     make.title = "Capture a card into Going To Do";
     make.addEventListener("click", openCardDlg);
-    var dashBtn = el("button", "", "Dashboard");
-    dashBtn.type = "button";
-    dashBtn.title = "All bins, next items, and dates";
-    dashBtn.addEventListener("click", goHome);
     var overBtn = el("button", state.card ? "" : "on", "Overview");
     overBtn.type = "button";
     overBtn.title = "This bin's next items and dates";
     overBtn.addEventListener("click", showBinOverview);
-    bar.appendChild(dashBtn);
-    bar.appendChild(jump);
     bar.appendChild(overBtn);
     bar.appendChild(lanes);
     bar.appendChild(el("span", "spacer"));
     bar.appendChild(paint);
-    var newBinBtn = el("button", "rw-new-bin", "+ New Bin");
-    newBinBtn.type = "button";
-    newBinBtn.setAttribute("data-tip", "New bin (N)");
-    newBinBtn.addEventListener("click", function () { openBin(); });
-    bar.appendChild(newBinBtn);
     bar.appendChild(make);
     bar.appendChild(followButton());
     app.appendChild(bar);
@@ -1442,7 +1430,8 @@
       app.appendChild(note);
     }
 
-    var work = binVars(el("div", "work has-profile"), bin);
+    var open = findCard(bin, state.card);
+    var work = binVars(el("div", "work has-profile" + (open ? " has-open-card" : "")), bin);
     work.appendChild(binProfile(bin, n));
     var files = el("div", "files");
     if (view === "done") {
@@ -1476,7 +1465,6 @@
     work.appendChild(files);
 
     var pane = el("div", "view");
-    var open = findCard(bin, state.card);
     if (!open) {
       state.editing = false;
       pane.appendChild(binOverview(bin));
@@ -2257,7 +2245,7 @@
     $("#binName").value = binEditing ? bin.name : "";
     binColor = binEditing ? (bin.color || "") : "";
     drawSwatches();
-    binNote.textContent = "A bin is its own GTD space.";
+    binNote.textContent = "A bin is its own planBIN space.";
     binDlg.showModal();
     $("#binName").focus();
   }
@@ -2328,7 +2316,7 @@
 
   function load() {
     api("/api/bins").then(function (j) {
-      if (!j.ok) { say(j.error || "could not open GTD", true); return; }
+      if (!j.ok) { say(j.error || "could not open planBIN", true); return; }
       state.bins = j.bins || [];
       var place = readPlace();
       if (place.bin && findBin(place.bin)) enter(place.bin);
@@ -2424,6 +2412,8 @@
     up: '<path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>',
     down: '<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>',
     capture: '<path d="M5 4.5h14v15H5z"/><path d="M12 8.5v7M8.5 12h7"/>',
+    color: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.9-.8 1.9-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8h1.6a4.2 4.2 0 0 0 4.2-4.2c0-3.8-3.8-6.8-8.5-6.8Z"/><circle cx="7.6" cy="10.4" r="1.1"/><circle cx="10.6" cy="7.2" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/>',
+    follow: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/>',
     keys: '<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M8 14h8"/>',
     edit: '<path d="M4.5 19.5h4l10-10a2 2 0 0 0-4-4l-10 10Z"/><path d="m13.5 6.5 4 4"/>',
     open: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'
@@ -2448,14 +2438,47 @@
     $("#rwRailShut").setAttribute("aria-expanded", shut ? "false" : "true");
     try { localStorage.setItem(RW_RAIL_SHUT_KEY, shut ? "1" : "0"); } catch (err) { /* convenience */ }
   }
-  function rwToggleRail() {
-    var shut = !$("#rwBody").classList.contains("is-rail-shut");
-    rwRailShut(shut);
-    $("#rwRailShut").setAttribute("data-tip", shut ? "Show the bins (Ctrl B)" : "Hide the bins (Ctrl B)");
-    $("#rwRailShut").setAttribute("aria-label", shut ? "Show the bins" : "Hide the bins");
+  /* Narrow windows (<= 960px): the rail rests as the slim 48px strip and opens as a slide-over
+     on top of the workspace, so the canvas keeps its room. The toggle stays in the same spot. */
+  var rwNarrowMq = window.matchMedia("(max-width: 960px)");
+  function rwNarrow() { return rwNarrowMq.matches; }
+  function rwRailPeek(open) {
+    $("#rwBody").classList.toggle("is-rail-peek", !!open && rwNarrow());
+    rwRailSyncToggle();
   }
+  function rwRailShown() {
+    var body = $("#rwBody");
+    if (rwNarrow()) return body.classList.contains("is-rail-peek");
+    return !body.classList.contains("is-rail-shut");
+  }
+  function rwRailSyncToggle() {
+    var shown = rwRailShown();
+    $("#rwRailShut").setAttribute("aria-expanded", shown ? "true" : "false");
+    $("#rwRailShut").setAttribute("data-tip", shown ? "Hide the bins (Ctrl B)" : "Show the bins (Ctrl B)");
+    $("#rwRailShut").setAttribute("aria-label", shown ? "Hide the bins" : "Show the bins");
+  }
+  function rwToggleRail() {
+    if (rwNarrow()) { rwRailPeek(!$("#rwBody").classList.contains("is-rail-peek")); return; }
+    rwRailShut(!$("#rwBody").classList.contains("is-rail-shut"));
+    rwRailSyncToggle();
+  }
+  function rwRailReveal() {
+    if (rwNarrow()) rwRailPeek(true);
+    else if ($("#rwBody").classList.contains("is-rail-shut")) { rwRailShut(false); rwRailSyncToggle(); }
+  }
+  function rwRailDismissPeek() { if ($("#rwBody").classList.contains("is-rail-peek")) rwRailPeek(false); }
+  if (rwNarrowMq.addEventListener) rwNarrowMq.addEventListener("change", function () { $("#rwBody").classList.remove("is-rail-peek"); rwRailSyncToggle(); });
+  document.addEventListener("pointerdown", function (e) {
+    if (!$("#rwBody").classList.contains("is-rail-peek")) return;
+    if (e.target.closest && (e.target.closest("#rwRail") || e.target.closest("dialog"))) return;
+    rwRailPeek(false);
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && $("#rwBody").classList.contains("is-rail-peek") && !document.querySelector("dialog[open]")) rwRailPeek(false);
+  });
   $("#rwRailShut").addEventListener("click", rwToggleRail);
   $("#rwRailOpen").addEventListener("click", rwToggleRail);
+  $("#rwPlaces").addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".rw-place")) rwRailDismissPeek(); });
   $("#rwRailNew").addEventListener("click", function () { openBin(); });
   $("#rwRailSearch").addEventListener("input", function (e) { rwRailQuery = e.target.value.trim().toLowerCase(); paintRail(); });
   $("#rwRailSearch").addEventListener("keydown", function (e) {
@@ -2466,6 +2489,7 @@
     }
   });
   try { if (localStorage.getItem(RW_RAIL_SHUT_KEY) === "1") rwRailShut(true); } catch (err) { /* convenience */ }
+  rwRailSyncToggle();
 
   function rwPlace(label, icon, fn, opts) {
     opts = opts || {};
@@ -2640,7 +2664,7 @@
     else if ((e.key === "d" || e.key === "D") && state.bin) { e.preventDefault(); goHome(); }
     else if (e.key === "/") {
       e.preventDefault();
-      if ($("#rwBody").classList.contains("is-rail-shut")) rwRailShut(false);
+      rwRailReveal();
       $("#rwRailSearch").focus();
     } else if ((e.key === "e" || e.key === "E") && state.bin && state.card && !state.editing) { e.preventDefault(); startEdit(); }
     else if (e.key === "?") { e.preventDefault(); rwShowKeys(); }
