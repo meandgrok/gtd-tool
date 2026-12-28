@@ -434,7 +434,7 @@ class PocketFiles(unittest.TestCase):
         self.assertIn("/api/capture", js)
         self.assertIn("gtdp.bin", js)
         html = (server.POCKET_DIR / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Pocket</span> <span class=\"pk-brand-name\">GTD", html)
+        self.assertIn("Pocket</span> <span class=\"pk-brand-name\">planBIN", html)
         self.assertIn("<symbol id=\"i-card\"", html)
         css = (server.POCKET_DIR / "app.css").read_text(encoding="utf-8")
         self.assertIn("var(--dex-role-app, #0e1016)", css)

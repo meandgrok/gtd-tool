@@ -1636,6 +1636,10 @@ html[data-rw-framed="true"] [data-rw-standalone-header] { display: none !importa
 .rw-rail-foot { padding-top: 8px; border-top: 1px solid var(--rw-edge); }
 .rw-rail-open { position: absolute; left: 8px; top: 8px; z-index: 5; }
 .rw-canvas { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--rw-app); }
+/* Pin both columns: when the narrow slide-over rail is position:absolute it leaves the grid flow,
+   and without this the canvas would fall into the 48px first track and blank the workspace. */
+.rw-body > .rw-rail { grid-column: 1; grid-row: 1; }
+.rw-body > .rw-canvas { grid-column: 2; grid-row: 1; }
 .rw-canvas .app { flex: 1; min-height: 0; }
 .rw-body.is-rail-shut .home, .rw-body.is-rail-shut .toolbar { padding-left: 48px; }
 
