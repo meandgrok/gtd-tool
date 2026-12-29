@@ -1,4 +1,8 @@
-![GTD](header.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner/planbin-banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/banner/planbin-banner-light.png">
+  <img alt="planBIN: Index cards for what you mean to do, and the next step." src="docs/banner/planbin-banner-light.png" width="100%">
+</picture>
 
 # GTD · bb.gtd
 
