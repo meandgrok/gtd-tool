@@ -14,5 +14,6 @@
   "description": "Going To Do, Get Things Done, Got It Done. Bins of index cards. Extract the to-dos and mark the next step.",
   "producer_id": "bb",
   "producer": "Big Box",
-  "producer_chip": "bb"
+  "producer_chip": "bb",
+  "version": "0.1.2"
 }
