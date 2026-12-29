@@ -22,6 +22,8 @@ Port: **43183** (loopback only, `127.0.0.1`).
 
 ## Drive it with Grok!
 
+The full bot manual is [DRIVE.md](DRIVE.md): read-first rules, ground truth, every command, worked examples, and guardrails. A bot driving planBIN reads it first.
+
 GTD can be driven hands-free by an AI agent. Talk to your agent in chat
 ("add a card for the dentist to the House bin", "what's next on the studio
 project?") and it can read and update your bins, cards, and steps through
