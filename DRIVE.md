@@ -45,7 +45,7 @@ Below, `gtd` stands for this prefix:
 python3 prod/gtd_sys/gtd.py --by BOT_NAME --no-focus
 ```
 
-Replace `BOT_NAME` with your own short name, for example `chip`. Global options can go before or after the verb. Writes move the open page to the touched card by default; `--no-focus` leaves the page alone. Don't combine `--no-focus` with `view goto`: it then reports `View is set.` without moving the view.
+Replace `BOT_NAME` with your own short name, for example `chip`. Global options can go before or after the verb. Writes move the open page to the touched card by default; `--no-focus` leaves the page alone. Don't combine `--no-focus` with `view goto`: it then reports `View is set.` without moving the view. `card show --focus` also fails if combined with `--no-focus`.
 
 The connection check is `gtd bin list`. If it lists no bins, or bins the owner doesn't recognize, stop and ask which planBIN data to use.
 
@@ -107,9 +107,9 @@ Reference notes and knowledge belong in datBOX. Calendar and day planning may be
 
 | Command | Use and behavior |
 |---|---|
-| `capture --title T [--bin BIN] [--outcome O] [--capture TEXT] [--step S ...] [--next N] [--tag TAG ...]` | Creates a card. Needs `--bin`, or a focused bin. **Does not check for duplicates**: the same title twice makes two cards, and then commands using that title fail with `that card title is used more than once` |
+| `capture --title T [--bin BIN] [--outcome O] [--capture TEXT] [--step S ...] [--next N] [--tag TAG ...]` | Creates a card. Needs `--bin`, or a focused bin. `--next N` is the number of the step to mark next, starting at 1. **Does not check for duplicates**: the same title twice makes two cards, and then commands using that title fail with `that card title is used more than once` |
 | `step add --card CARD --text TEXT [--next]` | Adds a to-do; `--next` makes it the next step. Repeating it adds a duplicate to-do |
-| `step check --card CARD --step TEXT_OR_ID` | Checks off one to-do. If it was the last open to-do, the card is finished and moves to Got It Done |
+| `step check --card CARD --step TEXT_OR_ID` | Checks off one to-do. If it was the last open to-do, the card is finished and moves to Got It Done. If two to-dos have the same text, use the to-do id from the card's `.chip` file. |
 | `step next --card CARD --step TEXT_OR_ID` | Marks one open to-do as the next step |
 | `done --card CARD` | Checks off the card's current next step. Without `--card` it acts on the card the page is on, so **always name the card**. If nothing is marked next, it exits 1 and asks whether to finish the card or pick a next step |
 | `card priority --card CARD (--level high\|normal\|low \| --clear)` | Sets or clears priority |
