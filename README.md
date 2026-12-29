@@ -22,6 +22,12 @@ next step and the card comes back until you plan another. When nothing is
 left, it is **Got It Done**. The lane is not a column you drag a card into;
 it follows the work on the card.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/planbin-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/planbin-light.png">
+  <img alt="planBIN showing the Around the house bin, with household tasks and the next steps for baking an apple cake." src="docs/screenshots/planbin-light.png" width="100%">
+</picture>
+
 Port: **43183** (loopback only, `127.0.0.1`).
 
 ## Drive it with Grok!
